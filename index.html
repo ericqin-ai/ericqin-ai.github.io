@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- V8.0-RC2 -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="秦伟 / Eric Qin — AI Engineer Portfolio">
+  <meta name="twitter:description" content="企业级 RAG、VideoRAG 与模型部署">
+  <link rel="canonical" href="https://ericqin-ai.github.io/">
+  <meta property="og:url" content="https://ericqin-ai.github.io/">
+  <meta property="og:image" content="https://ericqin-ai.github.io/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:image" content="https://ericqin-ai.github.io/assets/og-cover.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"秦伟","alternateName":"Eric Qin","jobTitle":"大模型算法工程师","sameAs":["https://github.com/ericqin-ai"]}</script>
+  <title>秦伟 / Eric Qin — 大模型算法工程师 · AI Engineer Portfolio</title>
+  <meta name="description" content="秦伟（Eric Qin）个人作品集：5年以上算法研发与工程落地经验，聚焦企业级 RAG、VideoRAG 多模态视频检索、模型评测与推理服务部署。" />
+  <meta property="og:title" content="秦伟 / Eric Qin — AI Engineer Portfolio" />
+  <meta property="og:description" content="企业级 RAG、VideoRAG 多模态视频检索与云原生推理部署。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237C3AED'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EEQ%3C/text%3E%3C/svg%3E" />
+  <script>
+    try {
+      if (localStorage.getItem('eq-v74-theme') === 'dark') document.documentElement.classList.add('dark');
+    } catch {}
+  </script>
+  <style>
+    :root {
+      --bg-page: #FFFFFF; --bg-surface: #FFFFFF; --bg-subtle: #FAFAFC;
+      --border: #E5E7EB; --border-strong: #D1D5DB;
+      --text-primary: #09090B; --text-secondary: #52525B; --text-muted: #60606B;
+      --accent: #7C3AED; --accent-tint: rgba(124, 58, 237, 0.08); --accent-border: rgba(124, 58, 237, 0.28);
+      --accent-soft: rgba(124, 58, 237, 0.14);
+      --btn-bg: #09090B; --btn-fg: #FFFFFF;
+      --pos-bg: rgba(16, 185, 129, 0.12); --pos-fg: #047857;
+      --neg-bg: rgba(239, 68, 68, 0.12); --neg-fg: #B91C1C;
+      --amber-bg: rgba(245, 158, 11, 0.1); --amber-fg: #B45309; --amber-border: rgba(245, 158, 11, 0.28);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 18px 42px -18px rgba(9, 9, 11, 0.16), 0 0 0 1px rgba(124, 58, 237, 0.04);
+      --shadow-lg: 0 24px 60px -16px rgba(9, 9, 11, 0.24);
+      --header-bg: rgba(255, 255, 255, 0.88); --backdrop: rgba(9, 9, 11, 0.48);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px;
+    }
+    html.dark {
+      --bg-page: #0B0C0F; --bg-surface: #111318; --bg-subtle: #151820;
+      --border: #232732; --border-strong: #343A4A;
+      --text-primary: #F4F4F5; --text-secondary: #A1A1AA; --text-muted: #A1A1B0;
+      --accent: #A78BFA; --accent-tint: rgba(167, 139, 250, 0.12); --accent-border: rgba(167, 139, 250, 0.34);
+      --accent-soft: rgba(167, 139, 250, 0.2);
+      --btn-bg: #F4F4F5; --btn-fg: #09090B;
+      --pos-fg: #34D399; --neg-fg: #F87171; --amber-fg: #FBBF24;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 20px 44px -16px rgba(0, 0, 0, 0.62);
+      --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.72);
+      --header-bg: rgba(11, 12, 15, 0.88); --backdrop: rgba(0, 0, 0, 0.72);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg-page); color: var(--text-primary); line-height: 1.55; -webkit-font-smoothing: antialiased; transition: background-color 0.2s, color 0.2s; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; background: transparent; border: none; padding: 0; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+    .container { width: 100%; max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .container { padding: 0 32px; } }
+    .mono { font-family: var(--font-mono); } .muted { color: var(--text-muted); } .accent { color: var(--accent); }
+    .hairline-b { border-bottom: 1px solid var(--border); }
+    .surface { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: border-color 0.2s, box-shadow 0.2s; }
+    .surface:hover { border-color: var(--border-strong); }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; border: 1px solid var(--border); color: var(--text-secondary); background: var(--bg-surface); }
+    .pill-accent { background: var(--accent-tint); border-color: var(--accent-border); color: var(--accent); }
+    .pill-amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-fg); }
+    .chip { display: inline-flex; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-subtle); color: var(--text-secondary); font-family: var(--font-mono); font-size: 11px; }
+    .chip-accent { background: var(--accent-tint); border-color: var(--accent-border); color: var(--accent); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; transition: opacity 0.16s, border-color 0.16s, color 0.16s; }
+    .btn-primary { background: var(--btn-bg); color: var(--btn-fg); }
+    .btn-primary:hover { opacity: 0.88; }
+    .btn-outline { border: 1px solid var(--border); background: var(--bg-surface); color: var(--text-primary); }
+    .btn-outline:hover { border-color: var(--accent-border); color: var(--accent); }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    /* Header */
+    .site-header { position: sticky; top: 0; z-index: 40; height: 58px; background: var(--header-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 9px; flex-shrink: 0; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 7px; border: 1px solid var(--border-strong); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 11px; font-weight: 700; background: var(--bg-subtle); }
+    .brand-name { font-size: 14px; font-weight: 650; letter-spacing: -0.01em; }
+    .brand-sep, .brand-role { font-size: 11px; color: var(--text-muted); font-family: var(--font-mono); display: none; }
+    @media (min-width: 640px) { .brand-sep, .brand-role { display: inline; } }
+    .nav-links { display: none; align-items: center; gap: 22px; font-size: 12.5px; font-weight: 500; color: var(--text-secondary); }
+    @media (min-width: 1024px) { .nav-links { display: flex; } }
+    .nav-links a { padding: 4px 0; border-bottom: 2px solid transparent; transition: color 0.16s, border-color 0.16s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .header-actions { display: flex; align-items: center; gap: 7px; }
+    .icon-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); background: var(--bg-surface); }
+    .icon-btn:hover { border-color: var(--accent-border); color: var(--accent); }
+    .mobile-menu-btn { display: inline-flex; }
+    @media (min-width: 1024px) { .mobile-menu-btn { display: none; } }
+    .mobile-drawer { display: none; position: fixed; inset: 58px 0 0 0; background: var(--bg-page); z-index: 39; padding: 20px; border-top: 1px solid var(--border); flex-direction: column; gap: 6px; overflow-y: auto; }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a { padding: 12px 14px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; }
+    .mobile-drawer a.active, .mobile-drawer a:hover { background: var(--accent-tint); color: var(--accent); }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    @media (min-width: 768px) { .section { padding: 86px 0; } }
+    .section-head { max-width: 680px; margin-bottom: 36px; }
+    .eyebrow { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--accent); margin-bottom: 8px; }
+    .section-title { font-size: clamp(24px, 3vw, 33px); font-weight: 700; letter-spacing: -0.025em; margin: 0; line-height: 1.2; }
+    .section-sub { font-size: 14px; color: var(--text-secondary); margin: 10px 0 0; }
+
+    /* Hero */
+    .hero { padding: 52px 0 42px; }
+    @media (min-width: 1024px) { .hero { padding: 72px 0 56px; } }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: center; }
+    @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.02fr 0.98fr; gap: 48px; } }
+    .hero-name-primary { font-size: clamp(42px, 5.4vw, 62px); font-weight: 760; letter-spacing: -0.038em; line-height: 1.05; margin: 16px 0 0; }
+    .hero-name-secondary { display: block; font-size: clamp(22px, 2.8vw, 30px); font-weight: 500; color: var(--text-secondary); margin-top: 6px; letter-spacing: -0.02em; }
+    .hero-role { font-size: 17px; font-weight: 600; color: var(--accent); margin: 14px 0 0; }
+    .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .hero-desc { font-size: 14.5px; line-height: 1.72; color: var(--text-secondary); margin: 16px 0 0; max-width: 540px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+
+    .hero-stage { background: var(--bg-subtle); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; background-image: radial-gradient(var(--border) 1px, transparent 1px); background-size: 20px 20px; }
+    .stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .seg-control { display: inline-flex; padding: 3px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-surface); gap: 2px; }
+    .seg-btn { padding: 5px 11px; border-radius: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--text-secondary); transition: background-color 0.16s, color 0.16s; }
+    .seg-btn.active { background: var(--btn-bg); color: var(--btn-fg); }
+    .stage-viewport { position: relative; min-height: 312px; display: flex; align-items: center; justify-content: center; }
+    .stage-panel { width: 100%; transition: opacity 0.28s ease, transform 0.28s ease; }
+    .stage-panel.is-hidden { opacity: 0; transform: translateY(6px); pointer-events: none; position: absolute; inset: 0; }
+
+    /* 3D Card (V8.0-RC2 Refined Material & ~300px height on desktop) */
+    .perspective { perspective: 1300px; }
+    .card-3d-wrap { width: 100%; max-width: 472px; height: 280px; margin: 0 auto; cursor: pointer; }
+    @media (min-width: 768px) { .card-3d-wrap { height: 300px; } }
+    .card-3d-inner { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-3d-inner.is-flipped { transform: rotateY(180deg); }
+    .card-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 16px; padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--border-strong); box-shadow: var(--shadow-md); background: linear-gradient(148deg, var(--bg-surface) 0%, var(--bg-subtle) 65%, var(--accent-tint) 100%); overflow: hidden; }
+    .card-face::before { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,0.45) 0%, transparent 40%); pointer-events: none; opacity: 0.45; }
+    html.dark .card-face::before { background: linear-gradient(125deg, rgba(255,255,255,0.06) 0%, transparent 40%); }
+    .card-face::after { content: ""; position: absolute; inset: 0; background: radial-gradient(360px circle at 96% 4%, var(--accent-soft), transparent 58%); pointer-events: none; }
+    /* Firefox and WebKit can paint the reverse face. Switch at 90deg on the eased curve. */
+    .card-face { transition:visibility 0s 96ms }
+    .card-face[aria-hidden="true"] { visibility:hidden }
+    .card-back { transform: rotateY(180deg); border-color: var(--accent-border); }
+    .monogram-chip { width: 44px; height: 44px; border-radius: 11px; border: 1px solid var(--accent-border); background: var(--accent-tint); display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+    .matrix-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; position: relative; z-index: 1; }
+    .matrix-cell { padding: 10px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-surface); font-size: 11.5px; }
+    .matrix-cell strong { display: block; font-size: 12px; margin-bottom: 2px; }
+
+    .hero-metrics-bar { margin-top: 42px; padding-top: 26px; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    @media (min-width: 768px) { .hero-metrics-bar { grid-template-columns: repeat(4, 1fr); } }
+    .metric-val { font-family: var(--font-mono); font-size: clamp(23px, 2.8vw, 32px); font-weight: 700; letter-spacing: -0.025em; }
+    .metric-label { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Bento Grid */
+    .bento-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 768px) {
+      .bento-grid { grid-template-columns: repeat(12, 1fr); }
+      .span-7 { grid-column: span 7; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; }
+    }
+    .bento-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .bento-title { font-size: 17px; font-weight: 660; letter-spacing: -0.015em; margin: 4px 0 6px; }
+    .bento-desc { font-size: 13px; color: var(--text-secondary); margin: 0; }
+    .bento-visual { padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-subtle); }
+
+    /* Projects */
+    .proj-wrap { display: flex; flex-direction: column; gap: 24px; }
+    .proj-rag { display: grid; grid-template-columns: 1fr; overflow: hidden; }
+    @media (min-width: 1024px) { .proj-rag { grid-template-columns: 1.08fr 0.92fr; } .proj-rag .proj-main { border-right: 1px solid var(--border); border-bottom: none; } }
+    .proj-main { padding: 28px; border-bottom: 1px solid var(--border); }
+    .proj-side { padding: 28px; background: var(--bg-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .proj-vr { padding: 28px; }
+    .proj-vr-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 16px 0; }
+    @media (min-width: 768px) { .proj-vr-strip { grid-template-columns: repeat(5, 1fr); } }
+    .proj-plat { display: grid; grid-template-columns: 1fr; overflow: hidden; }
+    @media (min-width: 1024px) { .proj-plat { grid-template-columns: 0.42fr 0.58fr; } .proj-plat .proj-stat-pane { border-right: 1px solid var(--border); border-bottom: none; } }
+    .proj-stat-pane { padding: 28px; background: var(--bg-subtle); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; justify-content: space-between; }
+    .proj-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin: 10px 0 4px; }
+    .proj-list { margin: 12px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary); }
+    .proj-list li { margin-bottom: 6px; }
+    .eval-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .eval-box { padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-surface); }
+    .ev-val { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--accent); }
+    .ev-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+    .additional-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 20px; }
+    @media (min-width: 768px) { .additional-grid { grid-template-columns: repeat(3, 1fr); } }
+    .compact-card { padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+
+    /* Interactive Lab */
+    .lab-panel { padding: 24px; margin-bottom: 24px; }
+    .lab-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .lab-head h3 { font-size: 17px; font-weight: 660; margin: 0; letter-spacing: -0.015em; }
+    .svg-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .rag-node { cursor: pointer; }
+    .rag-node rect { transition: stroke 0.2s, stroke-width 0.2s; }
+    .rag-edge { transition: stroke 0.2s, stroke-width 0.2s, opacity 0.2s; }
+    .rag-edge.dim { opacity: 0.22; }
+    .rag-edge.lit { stroke: var(--accent) !important; stroke-width: 2.2 !important; opacity: 1 !important; stroke-dasharray: 4 5; animation: flowPulse 1.8s linear infinite; }
+    @keyframes flowPulse { from { stroke-dashoffset: 18; } to { stroke-dashoffset: 0; } }
+    @keyframes beat { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+    .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: beat 2.4s ease-in-out infinite; }
+    .paused-anim .rag-edge.lit, .paused-anim .pulse-dot { animation-play-state: paused; }
+
+    /* VideoRAG Explorer V8.0-RC2 */
+    .vr-query-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .vr-query-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-subtle); font-size: 12px; color: var(--text-secondary); }
+    .vr-query-btn.active, .vr-query-btn:hover { border-color: var(--accent-border); background: var(--accent-tint); color: var(--accent); }
+    .vr-layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 1024px) { .vr-layout { grid-template-columns: 1.25fr 0.75fr; } }
+    .vr-preview { border: 1px solid var(--border); border-radius: 12px; background: var(--bg-subtle); padding: 16px; }
+    .vr-frame-svg-wrap { border-radius: 9px; border: 1px solid var(--border); overflow: hidden; background: var(--bg-surface); margin-bottom: 12px; }
+    .vr-thumb-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .vr-thumb { border: 1px solid var(--border); border-radius: 7px; padding: 6px; background: var(--bg-surface); text-align: left; transition: border-color 0.16s, background-color 0.16s; }
+    .vr-thumb.active { border-color: var(--accent); background: var(--accent-tint); }
+    .vr-waveform { display: flex; align-items: center; gap: 3px; height: 28px; margin: 10px 0 8px; }
+    .vr-bar { flex: 1; border-radius: 2px; background: var(--border-strong); transition: background-color 0.18s; }
+    .vr-bar.hit { background: var(--accent); }
+    .vr-candidates { display: flex; flex-direction: column; gap: 8px; }
+    .vr-cand { width: 100%; text-align: left; padding: 11px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-surface); }
+    .vr-cand.active { border-color: var(--accent); background: var(--accent-tint); }
+    .vr-evidence-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+    @media (min-width: 768px) { .vr-evidence-grid { grid-template-columns: repeat(3, 1fr); } }
+    .vr-box { padding: 12px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--bg-surface); font-size: 12.5px; color: var(--text-secondary); }
+
+    /* RAG Playground V8.0-RC2 */
+    .range-input { margin:0; width: 100%; height: 5px; border-radius: 999px; background: var(--border); accent-color: var(--accent); cursor: pointer; }
+    .range-input:disabled { opacity: 0.4; cursor: not-allowed; }
+    .topk-select { padding: 5px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg-surface); font-family: var(--font-mono); font-size: 11.5px; }
+    .pg-cols { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 18px; }
+    @media (min-width: 768px) { .pg-cols { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1140px) { .pg-cols { grid-template-columns: repeat(4, 1fr); } }
+    .pg-col { border: 1px solid var(--border); border-radius: 11px; background: var(--bg-subtle); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .pg-col-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--font-mono); font-size: 11px; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .pg-item { padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-surface); font-size: 12px; }
+    .pg-item.top { border-color: var(--accent-border); background: var(--accent-tint); }
+    .pg-item.dropped { opacity: 1; color:var(--text-muted); border-style: dashed; }
+    .delta-badge { font-family: var(--font-mono); font-size: 10px; padding: 1px 5px; border-radius: 4px; margin-left: 4px; }
+    .delta-up { background: var(--pos-bg); color: var(--pos-fg); }
+    .delta-dn { background: var(--neg-bg); color: var(--neg-fg); }
+
+    /* Tech Stack V8.0-RC2 */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 20px; }
+    .filter-btn { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-surface); font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+    .filter-btn.active { background: var(--btn-bg); color: var(--btn-fg); border-color: var(--btn-bg); }
+    .stack-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .stack-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stack-card { padding: 20px; }
+    .stack-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tech-badge { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-subtle); font-family: var(--font-mono); font-size: 12px; color: var(--text-primary); }
+    .tech-badge:hover, .tech-badge.selected { border-color: var(--accent-border); background: var(--accent-tint); color: var(--accent); }
+    .tech-detail-drawer { margin-top: 16px; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--accent-border); background: var(--accent-tint); display: none; }
+    .tech-detail-drawer.open { display: block; }
+
+    /* Experience, Contact, Footer */
+    .exp-layout { display: grid; grid-template-columns: 1fr; gap: 36px; }
+    @media (min-width: 1024px) { .exp-layout { grid-template-columns: 4fr 8fr; } }
+    .timeline { border-left: 1px solid var(--border); padding-left: 24px; display: flex; flex-direction: column; gap: 28px; }
+    .tl-item { position: relative; }
+    .tl-dot { position: absolute; left: -29.5px; top: 6px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--accent); background: var(--bg-page); }
+    .tl-dot.current { background: var(--accent); }
+    .tl-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .tl-role { font-size: 16px; font-weight: 660; margin: 0; }
+    .tl-date { font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+    .contact-card { padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+    @media (min-width: 768px) { .contact-card { flex-direction: row; align-items: center; justify-content: space-between; } }
+    .site-footer { padding: 28px 0; border-top: 1px solid var(--border); background: var(--bg-subtle); font-family: var(--font-mono); font-size: 11.5px; color: var(--text-muted); }
+    .footer-inner { display: flex; flex-direction: column; gap: 10px; align-items: center; justify-content: space-between; }
+    @media (min-width: 640px) { .footer-inner { flex-direction: row; } }
+
+    /* Modals & Command Palette */
+    .modal-overlay { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; padding: 16px; background: var(--backdrop); backdrop-filter: blur(5px); }
+    .modal-overlay.open { display: flex; }
+    .modal-box { width: 100%; max-width: 720px; max-height: 86vh; overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 28px; position: relative; }
+    .modal-close { position: absolute; top: 16px; right: 16px; width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); }
+    .cmd-box { max-width: 600px; padding: 0; overflow: hidden; align-self: flex-start; margin-top: 8vh; }
+    .cmd-input-row { display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+    .cmd-input { flex: 1; border: none; background: transparent; font-size: 14px; outline: none; }
+    .cmd-list { max-height: 340px; overflow-y: auto; padding: 8px; }
+    .cmd-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 8px; text-align: left; font-size: 13px; }
+    .cmd-item:hover, .cmd-item.selected { background: var(--accent-tint); color: var(--accent); }
+    @media (prefers-reduced-motion: reduce) { .rag-edge.lit, .pulse-dot { animation: none !important; } .card-3d-inner { transition: none !important; } html { scroll-behavior: auto; } }
+    .hero-grid > *, .bento-grid > *, .vr-layout > *, .pg-cols > *, .cmd-input, .range-input, .matrix-cell, .vr-thumb {min-width:0}
+    .surface,.card-face,.modal-box {overflow-wrap:anywhere}
+    .stage-bar {flex-wrap:wrap}
+    article {scroll-margin-top:85px}
+    .cmd-list {max-height:min(340px,60dvh)}
+    #project-modal-body > .pill {margin-right:26px}
+    @media(max-width:650px){
+      .vr-thumb-strip{grid-template-columns:repeat(2,1fr)}
+      .card-face{padding:16px}
+      .matrix-cell{padding:7px}
+      .card-3d-wrap{height:320px}
+      #shortcut-hint{display:none}
+      .header-inner,.header-actions{gap:4px}
+      .lab-panel,.bento-card{padding:15px}
+    }
+    @media(max-width:400px){
+      .card-3d-wrap{height:360px}
+      .seg-btn{padding:5px}
+      .brand-name{font-size:12px}
+      .header-inner .brand{gap:4px}
+      .matrix-grid{gap:5px}
+      .card-face > div:last-child,.card-back > div:first-child{flex-wrap:wrap;gap:4px}
+      .card-face > div:last-child span,.card-back > div:first-child span{white-space:nowrap}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand"><span class="brand-mark">EQ</span><span class="brand-name">Eric Qin</span><span class="brand-sep">/</span><span class="brand-role" data-i18n="nav.role">AI Engineer</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#strengths" data-spy="strengths" data-i18n="nav.strengths">核心能力</a>
+        <a href="#projects" data-spy="projects" data-i18n="nav.projects">精选项目</a>
+        <a href="#lab" data-spy="lab" data-i18n="nav.lab">交互实验室</a>
+        <a href="#skills" data-spy="skills" data-i18n="nav.skills">技术栈</a>
+        <a href="#experience" data-spy="experience" data-i18n="nav.experience">经历</a>
+        <a href="#contact" data-spy="contact" data-i18n="nav.contact">联系</a>
+      </nav>
+      <div class="header-actions">
+        <button id="cmd-trigger" type="button" class="icon-btn" data-aria="aria.openCmd"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><span id="shortcut-hint" class="mono">⌘K</span></button>
+        <button id="lang-toggle" type="button" class="icon-btn mono" data-aria="aria.switchLang">EN</button>
+        <button id="theme-toggle" type="button" class="icon-btn" data-aria="aria.switchTheme"><svg id="theme-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+        <button id="mobile-menu-btn" type="button" class="icon-btn mobile-menu-btn" aria-expanded="false" data-aria="aria.openMenu"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Mobile navigation">
+    <a href="#strengths" data-spy="strengths" data-i18n="nav.strengths">核心能力</a>
+    <a href="#projects" data-spy="projects" data-i18n="nav.projects">精选项目</a>
+    <a href="#lab" data-spy="lab" data-i18n="nav.lab">交互实验室</a>
+    <a href="#skills" data-spy="skills" data-i18n="nav.skills">技术栈</a>
+    <a href="#experience" data-spy="experience" data-i18n="nav.experience">经历</a>
+    <a href="#contact" data-spy="contact" data-i18n="nav.contact">联系</a>
+    <a href="assets/resume.pdf" data-resume-link download class="accent" data-i18n="hero.ctaResume">下载 PDF 简历</a>
+  </nav>
+
+  <main>
+    <section id="hero" class="hero hairline-b">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="pill"><span class="pulse-dot"></span><span data-i18n="hero.badge">WUHAN, CN · 5+ YEARS EXP</span></div>
+            <h1 class="hero-name-primary" id="hero-name-heading"><span id="hero-name-main">秦伟</span><span class="hero-name-secondary" id="hero-name-sub">Eric Qin</span></h1>
+            <p class="hero-role" data-i18n="hero.role">大模型算法工程师 / AI Engineer</p>
+            <div class="hero-tags"><span class="pill pill-accent">Enterprise RAG</span><span class="pill pill-accent">VideoRAG</span><span class="pill pill-accent">AI Engineering</span></div>
+            <p class="hero-desc" data-i18n="hero.desc">5年以上算法研发与工程落地经验，聚焦企业级 RAG、VideoRAG 多模态视频检索与 AI 工程化，覆盖知识处理、混合召回、模型评测到推理服务部署全链路。</p>
+            <div class="hero-ctas">
+              <a href="#projects" class="btn btn-primary" data-i18n="hero.ctaProjects">查看精选项目 →</a>
+              <a href="assets/resume.pdf" data-resume-link download class="btn btn-outline" data-i18n="hero.ctaResume">下载 PDF 简历</a>
+              <a href="https://github.com/ericqin-ai" target="_blank" rel="noreferrer" class="btn btn-outline">GitHub</a>
+            </div>
+          </div>
+
+          <div class="hero-stage">
+            <div class="stage-bar">
+              <div class="seg-control" role="tablist">
+                <button id="tab-card" class="seg-btn active" type="button" role="tab" aria-selected="true" data-i18n="hero.tabCard">Developer Card</button>
+                <button id="tab-arch" class="seg-btn" type="button" role="tab" aria-selected="false" data-i18n="hero.tabArch">System Architecture</button>
+              </div>
+              <button id="hero-flip-btn" type="button" class="pill pill-accent" data-i18n="hero.flipBtn">点击翻转</button>
+            </div>
+            <div class="stage-viewport">
+              <div id="hero-view-card" class="stage-panel">
+                <div class="perspective">
+                  <div class="card-3d-wrap" id="dev-card" aria-pressed="false" role="button" tabindex="0" data-aria="aria.flipCard">
+                    <div class="card-3d-inner" id="dev-card-inner">
+                      <div class="card-face">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1;">
+                          <div>
+                            <div class="mono accent" style="font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;" data-i18n="card.kicker">AI ENGINEER · CREDENTIAL</div>
+                            <div style="font-size:25px;font-weight:750;letter-spacing:-0.025em;margin-top:8px;" data-i18n="card.name">秦伟 · Eric Qin</div>
+                            <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;" data-i18n="card.role">大模型算法工程师 / AI Engineer</div>
+                          </div>
+                          <div class="monogram-chip">EQ</div>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:1;"><span class="chip chip-accent">RAG</span><span class="chip chip-accent">VideoRAG</span><span class="chip">vLLM / TEI</span><span class="chip">K8s / Ascend</span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--border);font-family:var(--font-mono);font-size:11px;color:var(--text-muted);position:relative;z-index:1;"><span data-i18n="card.loc">Wuhan, China · 5+ YRS</span><span class="accent" data-i18n="card.hint">翻转查看能力矩阵 ↻</span></div>
+                      </div>
+                      <div class="card-face card-back" aria-hidden="true">
+                        <div style="display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;"><span class="mono accent" style="font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;" data-i18n="card.backTitle">CAPABILITY MATRIX</span><span class="mono muted" style="font-size:10.5px;">github.com/ericqin-ai</span></div>
+                        <div class="matrix-grid" id="card-matrix-grid"></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:10.5px;color:var(--text-muted);position:relative;z-index:1;"><span data-i18n="card.backFoot">Evaluation & Serving</span><span class="accent" data-i18n="card.return">返回正面 ↺</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="hero-view-arch" class="stage-panel is-hidden">
+                <svg viewBox="0 0 540 212" width="100%" aria-label="RAG pipeline">
+                  <path d="M 78 106 L 116 52 M 78 106 L 116 106 M 78 106 L 116 160 M 322 106 L 348 106 M 434 106 L 456 106" fill="none" stroke="var(--accent)" stroke-width="1.5" class="rag-edge lit"/>
+                  <path d="M 206 52 L 242 98 M 206 106 L 242 106 M 206 160 L 242 114" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+                  <rect x="6" y="80" width="72" height="52" rx="8" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.6"/><text x="42" y="110" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">Query</text>
+                  <rect x="116" y="30" width="90" height="44" rx="7" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="161" y="56" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-primary)">BM25</text>
+                  <rect x="116" y="84" width="90" height="44" rx="7" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="161" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-primary)">Dense</text>
+                  <rect x="116" y="138" width="90" height="44" rx="7" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="161" y="164" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-primary)">Keyword</text>
+                  <rect x="242" y="78" width="80" height="56" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="282" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--text-primary)">Fusion</text>
+                  <rect x="348" y="68" width="86" height="76" rx="8" fill="var(--accent-tint)" stroke="var(--accent)" stroke-width="1.6"/><text x="391" y="110" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)">Reranker</text>
+                  <rect x="456" y="68" width="78" height="76" rx="8" fill="var(--bg-surface)" stroke="var(--accent)" stroke-width="1.4"/><text x="495" y="102" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text-primary)">Context</text><text x="495" y="118" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">Evidence</text>
+                </svg>
+                <p class="mono muted" style="font-size:11px;text-align:center;margin:10px 0 0;" data-i18n="hero.archNote">核心检索链路简化示意（含 Context / Evidence 输出）</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-metrics-bar" id="hero-metrics-bar"></div>
+      </div>
+    </section>
+
+    <section id="strengths" class="section hairline-b">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Core Capabilities</div><h2 class="section-title" data-i18n="strengths.title">核心专业能力</h2><p class="section-sub" data-i18n="strengths.sub">围绕检索系统、多模态视频理解、评测验证与云原生推理部署构建端到端工程能力。</p></div>
+        <div class="bento-grid">
+          <div class="surface bento-card span-7">
+            <div><div class="mono muted" style="font-size:11px;">01 · ENTERPRISE RAG</div><h3 class="bento-title" data-i18n="str.c1t">企业级 RAG 与智能知识检索</h3><p class="bento-desc" data-i18n="str.c1d">覆盖文档、表格、图片与 FAQ 结构化切分，Elasticsearch 全文+向量双索引、多路召回融合与 Reranker 精排。</p></div>
+            <div class="bento-visual"><svg viewBox="0 0 540 60" width="100%"><path d="M 102 30 L 136 30 M 248 30 L 282 30 M 390 30 L 424 30" stroke="var(--accent)" stroke-width="1.6" class="rag-edge lit"/><rect x="4" y="10" width="98" height="40" rx="7" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="53" y="34" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--text-primary)">ES Dual Idx</text><rect x="136" y="10" width="112" height="40" rx="7" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="192" y="34" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--text-primary)">BM25 + Dense</text><rect x="282" y="10" width="108" height="40" rx="7" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="336" y="34" text-anchor="middle" font-size="11" font-family="monospace" fill="var(--text-primary)">RRF / Weight</text><rect x="424" y="10" width="110" height="40" rx="7" fill="var(--accent-tint)" stroke="var(--accent)"/><text x="479" y="34" text-anchor="middle" font-size="11" font-weight="600" font-family="monospace" fill="var(--accent)">Reranker</text></svg></div>
+          </div>
+          <div class="surface bento-card span-5">
+            <div><div class="mono muted" style="font-size:11px;">02 · VIDEORAG</div><h3 class="bento-title" data-i18n="str.c2t">VideoRAG 多模态视频检索</h3><p class="bento-desc" data-i18n="str.c2d">融合抽帧、ASR、OCR 与画面描述，构建文本与视觉双路索引与跨模态重排。</p></div>
+            <div class="bento-visual">
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px;">
+                <div class="chip" style="justify-content:center;">F01</div><div class="chip chip-accent" style="justify-content:center;">HIT</div><div class="chip" style="justify-content:center;">F03</div><div class="chip" style="justify-content:center;">F04</div>
+              </div>
+              <div style="display:flex;align-items:flex-end;gap:3px;height:18px;"><span style="flex:1;height:40%;background:var(--border-strong);border-radius:2px;"></span><span style="flex:1;height:75%;background:var(--accent);border-radius:2px;"></span><span style="flex:1;height:95%;background:var(--accent);border-radius:2px;"></span><span style="flex:1;height:60%;background:var(--accent);border-radius:2px;"></span><span style="flex:1;height:35%;background:var(--border-strong);border-radius:2px;"></span><span style="flex:1;height:55%;background:var(--border-strong);border-radius:2px;"></span></div>
+              <div class="mono muted" style="font-size:10px;margin-top:6px;" data-i18n="str.vrHitNote">示意命中区间：00:49–02:15</div>
+            </div>
+          </div>
+          <div class="surface bento-card span-5">
+            <div><div class="mono muted" style="font-size:11px;">03 · EVALUATION</div><h3 class="bento-title" data-i18n="str.c3t">模型选型与检索评测</h3><p class="bento-desc" data-i18n="str.c3d">基于公开基准与内部业务集分别评估不同任务指标，平衡召回效果与延迟。</p></div>
+            <div class="bento-visual" style="display:flex;flex-direction:column;gap:8px;font-family:var(--font-mono);font-size:10.5px;">
+              <div style="display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;background:var(--bg-surface);border:1px solid var(--border);"><span class="muted">MIRACL ZH Dev</span><strong class="accent">NDCG@10 = 0.6599</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;background:var(--bg-surface);border:1px solid var(--border);"><span class="muted">MIRACL ZH Dev</span><strong class="accent">Recall@100 = 0.937</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:5px 8px;border-radius:6px;background:var(--bg-surface);border:1px solid var(--border);"><span class="muted">MSR-VTT (1k)</span><strong class="accent">MRR = 0.66 · H@10 84.7%</strong></div>
+            </div>
+          </div>
+          <div class="surface bento-card span-7">
+            <div><div class="mono muted" style="font-size:11px;">04 · AI ENGINEERING & SERVING</div><h3 class="bento-title" data-i18n="str.c4t">模型服务化与算力适配</h3><p class="bento-desc" data-i18n="str.c4d">vLLM / TEI / Ollama 推理部署、容器编排、HAMi GPU 调度与昇腾国产算力适配（简化拓扑示意）。</p></div>
+            <div class="bento-visual" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-family:var(--font-mono);font-size:11px;">
+              <div style="padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-surface);"><div class="accent" style="font-weight:700;">Serving</div><div class="muted" style="font-size:10px;">vLLM · TEI · Ollama</div></div>
+              <div style="padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-surface);"><div style="font-weight:700;">Orchestration</div><div class="muted" style="font-size:10px;">Docker · K8s · HAMi</div></div>
+              <div style="padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg-surface);"><div style="font-weight:700;">Compute</div><div class="muted" style="font-size:10px;">NVIDIA · Ascend</div></div>
+            </div>
+          </div>
+          <div class="surface bento-card span-6">
+            <div><div class="mono muted" style="font-size:11px;">05 · AI PLATFORM & AUTOML</div><h3 class="bento-title" data-i18n="str.c5t">云网 AI 开发平台</h3><p class="bento-desc" data-i18n="str.c5d">规范算法输入输出与推理接口，集成零代码 AutoML 建模，优化跨省交付流程。</p></div>
+            <div class="bento-visual" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;"><div><div class="mono accent" style="font-size:26px;font-weight:750;">700+</div><div class="muted" style="font-size:11px;" data-i18n="str.platLbl">平台注册模型规模</div></div><div style="display:flex;align-items:center;gap:6px;font-family:var(--font-mono);font-size:10.5px;"><span class="chip">Register</span><span class="muted">→</span><span class="chip">AutoML</span><span class="muted">→</span><span class="chip chip-accent">Deploy</span></div></div>
+          </div>
+          <div class="surface bento-card span-6">
+            <div><div class="mono muted" style="font-size:11px;">06 · ML / DL & FINE-TUNING</div><h3 class="bento-title" data-i18n="str.c6t">机器学习、深度学习与微调实践</h3><p class="bento-desc" data-i18n="str.c6d">覆盖经典 CV/NLP 算法与基于 LLaMA-Factory 的大模型 LoRA 微调实践。</p></div>
+            <div class="bento-visual" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-family:var(--font-mono);font-size:11px;">
+              <div style="padding:8px;border:1px solid var(--border);border-radius:7px;background:var(--bg-surface);"><strong>NLP</strong><div class="muted" style="font-size:10px;">BERT-NER</div></div>
+              <div style="padding:8px;border:1px solid var(--border);border-radius:7px;background:var(--bg-surface);"><strong>CV</strong><div class="muted" style="font-size:10px;">YOLO · LeNet</div></div>
+              <div style="padding:8px;border:1px solid var(--accent-border);border-radius:7px;background:var(--accent-tint);"><strong>LoRA</strong><div class="accent" style="font-size:10px;">LLaMA-Factory</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section hairline-b">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Selected Work</div><h2 class="section-title" data-i18n="proj.title">精选项目</h2><p class="section-sub" data-i18n="proj.sub">从生产级检索系统、多模态视频检索到 AI 开发平台与经典算法工程落地。</p></div>
+        <div class="proj-wrap" id="featured-projects-container"></div>
+        <div class="section-head" style="margin-top:52px;margin-bottom:18px;"><div class="eyebrow">More Engineering</div><h3 class="section-title" style="font-size:22px;" data-i18n="proj.addTitle">其他算法项目</h3></div>
+        <div class="additional-grid" id="additional-projects-container"></div>
+      </div>
+    </section>
+
+    <section id="lab" class="section hairline-b">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Interactive Lab</div><h2 class="section-title" data-i18n="lab.title">技术交互实验室</h2><p class="section-sub" data-i18n="lab.sub">以下交互模块采用本地模拟数据展示算法机制，与生产系统真实指标严格区分。</p></div>
+
+        <div class="surface lab-panel" id="rag-arch-panel">
+          <div class="lab-head"><div><h3 data-i18n="lab.archTitle">1. RAG 检索架构图</h3><span class="mono muted" style="font-size:11px;" data-i18n="lab.archSub">点击或使用键盘 Enter/Space 聚焦节点，高亮上下游路径</span></div><span class="pill" data-i18n="lab.archBadge">简化概念架构</span></div>
+          <div class="svg-scroll">
+            <svg viewBox="0 0 780 200" style="min-width:640px;width:100%;height:auto;" role="group" aria-label="Interactive RAG architecture">
+              <path id="e-q-b" class="rag-edge" d="M 118 100 L 160 100 L 180 42 L 210 42" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <path id="e-q-d" class="rag-edge" d="M 118 100 L 210 100" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <path id="e-q-k" class="rag-edge" d="M 118 100 L 160 100 L 180 158 L 210 158" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <path id="e-b-f" class="rag-edge" d="M 334 42 L 364 42 L 382 100 L 404 100" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <path id="e-d-f" class="rag-edge" d="M 334 100 L 404 100" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <path id="e-k-f" class="rag-edge" d="M 334 158 L 364 158 L 382 100 L 404 100" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <path id="e-f-r" class="rag-edge" d="M 516 100 L 544 100" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <path id="e-r-c" class="rag-edge" d="M 648 100 L 672 100" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+              <g class="rag-node" data-node="query" role="button" tabindex="0" aria-label="Query Input"><rect x="8" y="72" width="110" height="56" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="63" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-primary)">Query Input</text></g>
+              <g class="rag-node" data-node="bm25" role="button" tabindex="0" aria-label="BM25 Recall"><rect x="210" y="18" width="124" height="48" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="272" y="46" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">BM25 Recall</text></g>
+              <g class="rag-node" data-node="dense" role="button" tabindex="0" aria-label="Dense Recall"><rect x="210" y="76" width="124" height="48" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="272" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">Dense Recall</text></g>
+              <g class="rag-node" data-node="keyword" role="button" tabindex="0" aria-label="Keyword Recall"><rect x="210" y="134" width="124" height="48" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="272" y="162" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">Keyword Recall</text></g>
+              <g class="rag-node" data-node="fusion" role="button" tabindex="0" aria-label="RRF / Weight · Fusion"><rect x="404" y="72" width="112" height="56" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="460" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">RRF / Weight</text></g>
+              <g class="rag-node" data-node="rerank" role="button" tabindex="0" aria-label="Reranker"><rect x="544" y="72" width="104" height="56" rx="8" fill="var(--accent-tint)" stroke="var(--accent)"/><text x="596" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent)">Reranker</text></g>
+              <g class="rag-node" data-node="context" role="button" tabindex="0" aria-label="Context and Evidence"><rect x="672" y="72" width="100" height="56" rx="8" fill="var(--bg-surface)" stroke="var(--border-strong)"/><text x="722" y="104" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-primary)">Context</text></g>
+            </svg>
+          </div>
+          <div style="margin-top:12px;padding:13px;border-radius:9px;border:1px solid var(--border);background:var(--bg-subtle);"><div id="rag-node-title" class="mono accent" style="font-size:12px;font-weight:600;"></div><div id="rag-node-desc" style="font-size:13px;color:var(--text-secondary);margin-top:4px;"></div></div>
+        </div>
+
+        <div class="surface lab-panel">
+          <div class="lab-head"><div><h3 data-i18n="lab.vrTitle">2. VideoRAG Explorer · 视频检索体验</h3><span class="mono muted" style="font-size:11px;" data-i18n="lab.vrSub">切换查询将动态重排候选片段分数，点击关键帧/时间轴与证据联动</span></div><span class="pill pill-amber" data-i18n="lab.demoBadge">本地模拟演示</span></div>
+          <div class="vr-query-bar" id="vr-query-bar"></div>
+          <div class="vr-layout">
+            <div class="vr-preview">
+              <div class="vr-frame-svg-wrap" id="vr-frame-svg-wrap"></div>
+              <div class="vr-thumb-strip" id="vr-thumb-strip"></div>
+              <div class="vr-waveform" id="vr-waveform"></div>
+              <div style="display:flex;align-items:center;gap:12px;"><span class="mono muted" style="font-size:11px;flex-shrink:0;" id="vr-time-readout">00:49 / 04:20</span><input id="vr-scrubber" type="range" min="0" max="260" value="49" class="range-input" data-aria="aria.scrubber" /></div>
+            </div>
+            <div><div class="mono muted" style="font-size:11px;margin-bottom:8px;" data-i18n="lab.vrCandTitle">多模态召回候选排序（模拟分数）</div><div class="vr-candidates" id="vr-candidates"></div></div>
+          </div>
+          <div class="vr-evidence-grid">
+            <div class="vr-box"><div class="mono accent" style="font-size:10.5px;margin-bottom:4px;">ASR</div><div id="vr-asr-text"></div></div>
+            <div class="vr-box"><div class="mono accent" style="font-size:10.5px;margin-bottom:4px;">OCR</div><div id="vr-ocr-text" class="mono"></div></div>
+            <div class="vr-box"><div class="mono accent" style="font-size:10.5px;margin-bottom:4px;" data-i18n="lab.vrCaptionLbl">画面描述</div><div id="vr-frame-text"></div></div>
+          </div>
+        </div>
+
+        <div class="surface lab-panel" style="margin-bottom:0;">
+          <div class="lab-head"><div><h3 data-i18n="lab.pgTitle">3. RAG Playground · 多阶段排序演练</h3><span class="mono muted" style="font-size:11px;" data-i18n="lab.pgSub">演示分数预设在 [0,1]，并非概率。RRF 按两路 1/(60+名次) 求和，加权模式按比例求和。仅 Top-K 进入精排，耗时为模拟值。</span></div><span class="pill pill-amber" data-i18n="lab.demoBadge">本地模拟演示</span></div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;">
+            <div class="seg-control"><button type="button" class="seg-btn active" id="mode-rrf">RRF</button><button type="button" class="seg-btn" id="mode-weighted">Weighted Fusion</button></div>
+            <div style="min-width:190px;flex:1;max-width:260px;"><div class="mono" style="display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:4px;"><span>BM25: <strong id="pg-bm25-pct">40%</strong></span><span>Dense: <strong id="pg-dense-pct">60%</strong></span></div><input id="pg-slider" type="range" min="0" max="100" value="60" class="range-input" disabled data-aria="aria.weightSlider" /></div>
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;"><span class="mono muted" style="font-size:11.5px;">Top-K:</span><select id="pg-topk" class="topk-select"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+            <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;cursor:pointer;"><input id="pg-rerank-toggle" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--accent);" /><span data-i18n="lab.pgRerank">启用 Reranker 精排</span></label>
+            <div class="mono muted" style="font-size:11px;margin-left:auto;" id="pg-lat-summary"></div>
+          </div>
+          <div class="pg-cols">
+            <div class="pg-col"><div class="pg-col-head"><span>1. BM25</span><span class="muted">Sim · 38ms</span></div><div id="pg-list-bm25" style="display:flex;flex-direction:column;gap:7px;"></div></div>
+            <div class="pg-col"><div class="pg-col-head"><span>2. Dense</span><span class="muted">Sim · 76ms</span></div><div id="pg-list-dense" style="display:flex;flex-direction:column;gap:7px;"></div></div>
+            <div class="pg-col"><div class="pg-col-head"><span id="pg-fusion-head">3. RRF Fusion</span><span class="muted">18ms</span></div><div id="pg-list-fusion" style="display:flex;flex-direction:column;gap:7px;"></div></div>
+            <div class="pg-col"><div class="pg-col-head"><span id="pg-rerank-head">4. Reranker (Top-3)</span><span class="accent" id="pg-rerank-lat">110ms</span></div><div id="pg-list-rerank" style="display:flex;flex-direction:column;gap:7px;"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section hairline-b">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Tech Stack</div><h2 class="section-title" data-i18n="skills.title">技术栈与工程能力</h2><p class="section-sub" data-i18n="skills.sub">按核心研发、工程应用与探索性实践分层筛选，点击技术标签查看对应项目说明。</p></div>
+        <div class="filter-bar" id="skill-filter-bar"></div>
+        <div class="stack-grid" id="tech-stack-container"></div>
+        <div class="tech-detail-drawer" id="tech-detail-drawer">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><strong id="tech-detail-title" class="mono accent" style="font-size:13px;"></strong><button type="button" id="tech-detail-close" class="muted" data-aria="aria.close">✕</button></div>
+          <p id="tech-detail-body" style="font-size:13px;margin:8px 0 0;"></p>
+          <div id="tech-detail-link" style="margin-top:10px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section hairline-b">
+      <div class="container">
+        <div class="exp-layout">
+          <div><div class="eyebrow">Experience & Education</div><h2 class="section-title" data-i18n="exp.title">工作经历与教育背景</h2><p class="section-sub" data-i18n="exp.sub">从搜索优化、流量识别与视觉检测，演进至 AI 平台建设及企业级 RAG / VideoRAG 研发。</p><div class="surface" style="padding:18px;margin-top:20px;"><div class="mono muted" style="font-size:10.5px;margin-bottom:10px;">CAREER PATH</div><div id="career-path-box" style="display:flex;flex-direction:column;gap:8px;font-size:12.5px;"></div></div></div>
+          <div class="timeline" id="experience-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="surface contact-card">
+          <div><div class="eyebrow">Contact</div><h2 class="section-title" style="font-size:26px;" data-i18n="contact.title">保持联系</h2><p class="section-sub" style="margin-top:6px;" data-i18n="contact.sub">常驻中国武汉 · 欢迎交流企业级 RAG、VideoRAG 与 AI 工程化相关机会。</p><div class="mono muted" style="font-size:12px;margin-top:12px;" data-i18n="contact.meta">GitHub: github.com/ericqin-ai · 联系方式见正式 PDF 简历</div></div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;"><a href="assets/resume.pdf" data-resume-link download class="btn btn-primary" data-i18n="hero.ctaResume">下载 PDF 简历</a><a href="https://github.com/ericqin-ai" target="_blank" rel="noreferrer" class="btn btn-outline">GitHub</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><span>© 2026 秦伟 / Eric Qin · AI Engineer Portfolio</span><div style="display:flex;gap:16px;"><span>Wuhan, China</span><a href="https://github.com/ericqin-ai" target="_blank" rel="noreferrer" class="accent">github.com/ericqin-ai</a></div></div></footer>
+
+  <div id="project-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-box" tabindex="-1"><button type="button" class="modal-close" id="project-modal-close" data-aria="aria.close">✕</button><div id="project-modal-body"><h3 id="modal-title"></h3></div></div></div>
+  <div id="cmd-modal" class="modal-overlay" role="dialog" aria-modal="true" data-aria="aria.cmdPalette"><div class="modal-box cmd-box" tabindex="-1"><div class="cmd-input-row"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input id="cmd-input" data-aria="aria.cmdPalette" class="cmd-input" type="text" data-placeholder="cmd.placeholder" autocomplete="off" /><span class="mono muted" style="font-size:10.5px;border:1px solid var(--border);padding:2px 6px;border-radius:4px;">ESC</span></div><div id="cmd-list" class="cmd-list"></div></div></div>
+
+  <script>
+    const SITE_CONFIG = { publicEmail: '', resumePdf: 'assets/resume.pdf', githubUrl: 'https://github.com/ericqin-ai' };
+    if(SITE_CONFIG.publicEmail){
+      const email=document.createElement('a');
+      email.className='btn btn-outline';
+      email.href='mailto:'+SITE_CONFIG.publicEmail;
+      email.textContent=SITE_CONFIG.publicEmail;
+      document.querySelector('#contact [data-resume-link]').after(email);
+    }
+    document.querySelectorAll('[data-resume-link]').forEach(a => a.setAttribute('href', SITE_CONFIG.resumePdf));
+    const safeStorage = { get(k, f) { try { return localStorage.getItem(k) || f; } catch { return f; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
+
+    const I18N = {
+      zh: {
+        'nav.role':'AI Engineer','nav.strengths':'核心能力','nav.projects':'精选项目','nav.lab':'交互实验室','nav.skills':'技术栈','nav.experience':'经历','nav.contact':'联系',
+        'hero.badge':'WUHAN, CN · 5+ YEARS EXP','hero.role':'大模型算法工程师 / AI Engineer',
+        'hero.desc':'5年以上算法研发与工程落地经验，聚焦企业级 RAG、VideoRAG 多模态视频检索与 AI 工程化，覆盖知识处理、混合召回、模型评测到推理服务部署全链路。',
+        'hero.ctaProjects':'查看精选项目 →','hero.ctaResume':'下载 PDF 简历','hero.tabCard':'Developer Card','hero.tabArch':'System Architecture','hero.flipBtn':'点击翻转','hero.archNote':'核心检索链路简化示意（含 Context / Evidence 输出）',
+        'card.kicker':'AI ENGINEER · CREDENTIAL','card.name':'秦伟 · Eric Qin','card.role':'大模型算法工程师 / AI Engineer','card.loc':'Wuhan, China · 5+ YRS','card.hint':'翻转查看能力矩阵 ↻','card.backTitle':'CAPABILITY MATRIX','card.backFoot':'Evaluation & Serving','card.return':'返回正面 ↺',
+        'strengths.title':'核心专业能力','strengths.sub':'围绕检索系统、多模态视频理解、评测验证与云原生推理部署构建端到端工程能力。',
+        'str.c1t':'企业级 RAG 与智能知识检索','str.c1d':'覆盖文档、表格、图片与 FAQ 结构化切分，Elasticsearch 全文+向量双索引、多路召回融合与 Reranker 精排。',
+        'str.c2t':'VideoRAG 多模态视频检索','str.c2d':'融合抽帧、ASR、OCR 与画面描述，构建文本与视觉双路索引与跨模态重排。','str.vrHitNote':'示意命中区间：00:49–02:15',
+        'str.c3t':'模型选型与检索评测','str.c3d':'基于公开基准与内部业务集分别评估不同任务指标，平衡召回效果与延迟。',
+        'str.c4t':'模型服务化与算力适配','str.c4d':'vLLM / TEI / Ollama 推理部署、容器编排、HAMi GPU 调度与昇腾国产算力适配（简化拓扑示意）。',
+        'str.c5t':'云网 AI 开发平台','str.c5d':'规范算法输入输出与推理接口，集成零代码 AutoML 建模，优化跨省交付流程。','str.platLbl':'平台注册模型规模',
+        'str.c6t':'机器学习、深度学习与微调实践','str.c6d':'覆盖经典 CV/NLP 算法与基于 LLaMA-Factory 的大模型 LoRA 微调实践。',
+        'proj.title':'精选项目','proj.sub':'从生产级检索系统、多模态视频检索到 AI 开发平台与经典算法工程落地。','proj.addTitle':'其他算法项目','proj.viewCase':'查看 Case Study →',
+        'lab.title':'技术交互实验室','lab.sub':'以下交互模块采用本地模拟数据展示算法机制，与生产系统真实指标严格区分。','lab.archTitle':'1. RAG 检索架构图','lab.archSub':'点击或使用键盘 Enter/Space 聚焦节点，高亮上下游路径','lab.archBadge':'简化概念架构',
+        'lab.vrTitle':'2. VideoRAG Explorer · 视频检索体验','lab.vrSub':'切换查询将动态重排候选片段分数，点击关键帧/时间轴与证据联动','lab.demoBadge':'本地模拟演示','lab.vrCandTitle':'多模态召回候选排序（模拟分数）','lab.vrCaptionLbl':'画面描述',
+        'lab.pgTitle':'3. RAG Playground · 多阶段排序演练','lab.pgSub':'演示分数预设在 [0,1]，并非概率。RRF 按两路 1/(60+名次) 求和，加权模式按比例求和。仅 Top-K 进入精排，耗时为模拟值。','lab.pgRerank':'启用 Reranker 精排',
+        'skills.title':'技术栈与工程能力','skills.sub':'按核心研发、工程应用与探索性实践分层筛选，点击技术标签查看对应项目说明。',
+        'exp.title':'工作经历与教育背景','exp.sub':'从搜索优化、流量识别与视觉检测，演进至 AI 平台建设及企业级 RAG / VideoRAG 研发。',
+        'contact.title':'保持联系','contact.sub':'常驻中国武汉 · 欢迎交流企业级 RAG、VideoRAG 与 AI 工程化相关机会。','contact.meta':'GitHub: github.com/ericqin-ai · 联系方式见正式 PDF 简历',
+        'cmd.placeholder':'搜索项目、技术、公司、简历或快捷操作...',
+        'aria.openCmd':'打开命令面板','aria.switchLang':'EN · 切换语言','aria.switchTheme':'切换主题','aria.openMenu':'打开菜单','aria.flipCard':'翻转开发者工牌','aria.scrubber':'拖动视频时间指针','aria.weightSlider':'调整召回融合权重','aria.close':'关闭弹窗','aria.cmdPalette':'全站命令面板'
+      },
+      en: {
+        'nav.role':'AI Engineer','nav.strengths':'Capabilities','nav.projects':'Projects','nav.lab':'Lab','nav.skills':'Tech Stack','nav.experience':'Experience','nav.contact':'Contact',
+        'hero.badge':'WUHAN, CN · 5+ YEARS EXP','hero.role':'LLM Algorithm Engineer / AI Engineer',
+        'hero.desc':'5+ years in algorithm R&D and engineering delivery, specializing in Enterprise RAG, VideoRAG multimodal retrieval, evaluation, and production inference serving.',
+        'hero.ctaProjects':'View Projects →','hero.ctaResume':'Download PDF Resume','hero.tabCard':'Developer Card','hero.tabArch':'System Architecture','hero.flipBtn':'Flip Card','hero.archNote':'Simplified retrieval pipeline (with Context / Evidence output)',
+        'card.kicker':'AI ENGINEER · CREDENTIAL','card.name':'Eric Qin · 秦伟','card.role':'LLM Algorithm Engineer / AI Engineer','card.loc':'Wuhan, China · 5+ YRS','card.hint':'Flip for capability matrix ↻','card.backTitle':'CAPABILITY MATRIX','card.backFoot':'Evaluation & Serving','card.return':'Back to front ↺',
+        'strengths.title':'Core Capabilities','strengths.sub':'End-to-end engineering across retrieval systems, multimodal video search, evaluation, and cloud-native serving.',
+        'str.c1t':'Enterprise RAG & Retrieval','str.c1d':'Hierarchical chunking across docs/tables/images/FAQs, Elasticsearch dual indices, hybrid recall, fusion, and reranking.',
+        'str.c2t':'VideoRAG Multimodal Search','str.c2d':'Frame sampling, ASR, OCR, and visual captioning with dual indices and cross-modal reranking.','str.vrHitNote':'Simulated hit window: 00:49–02:15',
+        'str.c3t':'Model Selection & Evaluation','str.c3d':'Separate evaluation across public benchmarks and internal datasets to balance recall and latency.',
+        'str.c4t':'Model Serving & Compute','str.c4d':'vLLM / TEI / Ollama serving, Docker/K8s orchestration, HAMi scheduling, and Ascend adaptation (simplified topology).',
+        'str.c5t':'AI Development Platform','str.c5d':'Standardized model APIs, zero-code AutoML integration, and containerized cross-province delivery.','str.platLbl':'Registered models on platform',
+        'str.c6t':'Classical ML/DL & LoRA','str.c6d':'Classical CV/NLP pipelines and LoRA fine-tuning practice with LLaMA-Factory.',
+        'proj.title':'Selected Work','proj.sub':'Production retrieval systems, multimodal video search, AI platforms, and classical ML engineering.','proj.addTitle':'Additional Projects','proj.viewCase':'View Case Study →',
+        'lab.title':'Interactive Lab','lab.sub':'Simulated local data demonstrating retrieval mechanics, clearly separated from production metrics.','lab.archTitle':'1. RAG Retrieval Architecture','lab.archSub':'Click or press Enter/Space on any node to highlight connected paths','lab.archBadge':'Conceptual Architecture',
+        'lab.vrTitle':'2. VideoRAG Explorer','lab.vrSub':'Switching queries dynamically reranks candidate scores across frames, timeline, and evidence','lab.demoBadge':'Local Simulation','lab.vrCandTitle':'Ranked Video Candidates (Simulated)','lab.vrCaptionLbl':'Visual Caption',
+        'lab.pgTitle':'3. RAG Playground · Multi-Stage Ranking','lab.pgSub':'Simulated scores in [0,1], not probabilities. RRF sums 1/(60+rank) per list. Weighted mode blends scores. Only Top-K enter reranking. Timings are simulated.','lab.pgRerank':'Enable Reranker',
+        'skills.title':'Tech Stack & Engineering','skills.sub':'Filtered by core R&D, engineering, and exploratory practice. Click a badge for project context.',
+        'exp.title':'Experience & Education','exp.sub':'Progression from search optimization and CV/traffic ML to AI platforms and Enterprise RAG / VideoRAG.',
+        'contact.title':'Get in Touch','contact.sub':'Based in Wuhan, China · Open to Enterprise RAG, VideoRAG, and AI Engineering opportunities.','contact.meta':'GitHub: github.com/ericqin-ai · Direct contact available in the PDF resume',
+        'cmd.placeholder':'Search projects, skills, companies, resume...',
+        'aria.openCmd':'Open command palette','aria.switchLang':'中 · Switch language','aria.switchTheme':'Toggle theme','aria.openMenu':'Open menu','aria.flipCard':'Flip developer card','aria.scrubber':'Scrub video timeline','aria.weightSlider':'Adjust fusion weight','aria.close':'Close dialog','aria.cmdPalette':'Command palette'
+      }
+    };
+
+    const DATA = {
+      heroMetrics: [
+        { val: '~10M', zh: '千万级文档切片规模', en: 'Document chunks' },
+        { val: '~8M', zh: '历史单日检索请求峰值', en: 'Historical single-day peak requests' },
+        { val: '>95%', zh: 'RAG 内部测试集 Hit@1', en: 'RAG Internal Hit@1' },
+        { val: '96.33%', zh: 'VideoRAG 内部业务集 Hit@1', en: 'VideoRAG Internal Hit@1' }
+      ],
+      cardMatrix: [
+        { tZh: 'RAG 检索全链路', tEn: 'Enterprise RAG', dZh: 'ES / 混合召回 / Rerank', dEn: 'ES / Hybrid / Rerank' },
+        { tZh: 'VideoRAG 多模态', tEn: 'VideoRAG', dZh: 'ASR / OCR / VL-Rerank', dEn: 'ASR / OCR / VL-Rerank' },
+        { tZh: '推理与算力适配', tEn: 'Serving & Compute', dZh: 'vLLM / TEI / Ascend', dEn: 'vLLM / TEI / Ascend' },
+        { tZh: '工程与评测', tEn: 'Eval & Platform', dZh: 'Docker / K8s / HAMi', dEn: 'Docker / K8s / HAMi' }
+      ],
+      featured: [
+        {
+          id: 'rag', layout: 'rag', badgeZh: '生产系统 · 核心研发', badgeEn: 'Production · Core R&D',
+          titleZh: '企业级知识库 RAG 检索与问答系统', titleEn: 'Enterprise Knowledge Base RAG System',
+          roleZh: '核心研发工程师', roleEn: 'Core R&D Engineer', period: '2024.01 — 至今 · 武汉', periodEn: 'Jan 2024 — Present · Wuhan',
+          summaryZh: '面向电信行业知识检索场景，建设覆盖文档、表格、图片、FAQ 的 RAG 检索系统，提供可追溯的知识依据。',
+          summaryEn: 'Telecom enterprise RAG system indexing documents, tables, images, and FAQs with traceable evidence grounding.',
+          highlightsZh: ['标题层级+语义切分保留 Metadata；基于 Elasticsearch 构建全文+向量双索引。','BM25、向量、关键词多路召回，RRF/加权融合，支持检索参数热配置与内容去重。','扩展表格+图片多模态联合检索；设计 CoT 子任务拆解与多轮检索降低幻觉。','完成 Embedding/Reranker 对比验证；基于 vLLM/TEI 与 K8s 保障单次平均响应 <900ms。'],
+          highlightsEn: ['Hierarchical chunking with Metadata and Elasticsearch dual indices.','BM25, dense, and keyword recall with RRF/weighted fusion, hot-reconfigurable parameters, and deduplication.','Multimodal table + image joint retrieval and CoT query decomposition.','Embedding/Reranker benchmarking and vLLM/TEI serving on K8s (<900ms avg latency).'],
+          metrics: [{ val: '~10M', zh: '文档切片规模', en: 'Chunk Scale' },{ val: '~8M', zh: '历史单日检索请求峰值', en: 'Peak requests in a day' },{ val: '<900ms', zh: '单次平均响应', en: 'Avg Latency' },{ val: '0.6599', zh: 'MIRACL NDCG@10', en: 'MIRACL NDCG@10' }],
+          caseStudy: {
+            bgZh: '电信行业知识库涵盖文档、表格、图片及 FAQ，传统单一检索难以兼顾专词命中与复杂多跳运维问答。', bgEn: 'Telecom knowledge spans docs, tables, images, and FAQs where single-path search struggles.',
+            chZh: '在千万级切片规模下同时保障召回率、精排准确度、参数热更新与低延迟线上稳定性。', chEn: 'Balancing recall, precision, hot-reconfigurable parameters, and low-latency stability at ~10M chunk scale.',
+            roleZh: '核心研发工程师，负责切分索引、混合召回与融合策略、Reranker 选型评测、CoT 检索及 vLLM/TEI/K8s 部署。', roleEn: 'Core R&D Engineer working on chunking, hybrid recall, reranker evaluation, CoT retrieval, and serving.',
+            resZh: ['MIRACL 中文 Dev：NDCG@10 = 0.6599，Recall@100 = 0.937。','内部业务测试集：切片级 Hit@1 超 95%。','线上支撑千万级切片、历史单日检索请求峰值约 800 万次，平均响应 <900ms、最大 <4s。'],
+            resEn: ['MIRACL ZH Dev: NDCG@10 0.6599, Recall@100 0.937.','Internal test set: Hit@1 >95%.','Production: ~10M chunks, ~8M historical daily peak, <900ms avg latency (<4s max).']
+          }
+        },
+        {
+          id: 'videorag', layout: 'videorag', badgeZh: '多模态检索 · 核心研发', badgeEn: 'Multimodal · Core R&D',
+          titleZh: 'VideoRAG 多模态视频检索系统', titleEn: 'VideoRAG Multimodal Video Retrieval',
+          roleZh: '核心研发工程师', roleEn: 'Core R&D Engineer', period: '2026.04 — 至今 · 武汉', periodEn: 'Apr 2026 — Present · Wuhan',
+          summaryZh: '融合画面、语音及视频语义信息，构建片段级多模态索引与跨模态重排，实现自然语言到视频片段的精准定位。',
+          summaryEn: 'Fuses visual, audio, and semantic signals into clip-level multimodal indices with cross-modal reranking.',
+          highlightsZh: ['针对不同模态相关性不一致导致的评分偏差优化指令与证据策略，支持单一模态充分证据独立支撑相关性判断。','对采样帧数、FPS 与输入长度开展对比实验；构建轻量视频压缩预处理流程降低传输与解码开销。','构建文本/视觉双路向量索引并规划长视频事件级时序关联与区间合并方案。'],
+          highlightsEn: ['Mitigated cross-modal score bias so strong single-modality evidence can independently support relevance.','Ran sampling frames, FPS, and input length ablations; built lightweight video preprocessing.','Built dual text/visual indices and designed event-level temporal chaining extensions.'],
+          metrics: [{ val: '57%', zh: 'MSR-VTT Hit@1', en: 'MSR-VTT Hit@1' },{ val: '0.66', zh: 'MSR-VTT MRR', en: 'MSR-VTT MRR' },{ val: '84.7%', zh: 'MSR-VTT Hit@10', en: 'MSR-VTT Hit@10' },{ val: '96.33%', zh: '内部集 Hit@1', en: 'Internal Hit@1' },{ val: '3.66s', zh: '内部集平均耗时', en: 'Internal Latency' }],
+          caseStudy: {
+            bgZh: '企业视频知识库包含大量操作演示与运维视频，需要通过自然语言直接定位相关片段。', bgEn: 'Enterprise video libraries require natural-language localization down to relevant clips.',
+            chZh: '跨模态相关性不一致引发重排评分偏差，且高帧率视频带来显著解码与推理延迟。', chEn: 'Inconsistent cross-modal relevance causes reranking bias, while video decoding adds latency.',
+            roleZh: '核心研发工程师，负责自动入库解析、双路索引、Qwen3-VL-Reranker 优化、轻量化视频预处理与评测。', roleEn: 'Core R&D Engineer working on ingestion, dual indexing, Qwen3-VL-Reranker tuning, and evaluation.',
+            resZh: ['MSR-VTT（1000 Query）：Hit@1 = 57%，MRR = 0.66，Hit@10 = 84.7%。','内部业务数据集：Hit@1 = 96.33%，平均检索耗时约 3.66 秒。'],
+            resEn: ['MSR-VTT (1,000 queries): Hit@1 57%, MRR 0.66, Hit@10 84.7%.','Internal business dataset: Hit@1 96.33%, avg latency 3.66s.']
+          }
+        },
+        {
+          id: 'platform', layout: 'platform', badgeZh: '平台建设 · 算法工程化', badgeEn: 'AI Platform · AutoML',
+          titleZh: '云网 AI 开发平台', titleEn: 'Cloud-Network AI Development Platform',
+          roleZh: '算法工程师', roleEn: 'Algorithm Engineer', period: '2023.03 — 2023.12 · 武汉', periodEn: 'Mar 2023 — Dec 2023 · Wuhan',
+          summaryZh: '面向多省业务场景，参与小模型训练与推理部署平台建设，促进图像、文本、语音及结构化数据算法复用。',
+          summaryEn: 'Multi-province platform supporting training, inference, and reuse across CV, NLP, speech, and tabular algorithms.',
+          highlightsZh: ['规范模型输入输出及推理接口，支持跨省业务场景复用。','集成零代码 AutoML 框架，覆盖分类、回归与时序预测等任务。','适配 CPU/GPU 环境，结合 Docker 与 Kubernetes 优化交付流程。'],
+          highlightsEn: ['Standardized model I/O and inference APIs for cross-province reuse.','Integrated zero-code AutoML for classification, regression, and forecasting.','CPU/GPU adaptation with Docker and Kubernetes delivery pipelines.'],
+          metrics: [{ val: '700+', zh: '平台注册模型规模（非个人开发）', en: 'Registered models (platform total)' }],
+          caseStudy: {
+            bgZh: '多省业务需要统一平台托管各类小模型并降低业务人员的建模门槛。', bgEn: 'Multiple provinces needed a unified platform to host small models.',
+            chZh: '兼容图像、文本、语音与结构化数据等多类型算法的统一接入。', chEn: 'Supporting heterogeneous CV, NLP, speech, and tabular workloads.',
+            roleZh: '算法工程师，负责标准化封装、AutoML 集成及容器化部署适配。', roleEn: 'Algorithm Engineer handling API standardization, AutoML, and containers.',
+            resZh: ['平台注册模型规模超过 700 个（平台整体规模，非个人独立开发数量），支撑多省算法能力共享。'], resEn: ['Over 700 registered models across the platform (platform total, not individually authored).']
+          }
+        }
+      ],
+      additional: [
+        { id: 'medical', period: '2023.01 — 2023.04', titleZh: '多模态医学 AI 项目', titleEn: 'Multimodal Medical AI', roleZh: '算法工程师', roleEn: 'Algorithm Engineer', descZh: '探索自监督学习与不对称注意力机制进行音视频多模态特征融合（脑卒中辅助分析），并开展 YOLOv7 防护服穿脱规范检测及 Flask 接口封装。', descEn: 'Explored self-supervised learning and asymmetric attention for audio-visual fusion, plus YOLOv7 PPE detection with Flask APIs.' },
+        { id: 'traffic', period: '2022.07 — 2022.10', titleZh: '应用流量识别与加密流量分类', titleEn: 'Traffic & Encrypted Flow Classification', roleZh: '机器学习工程师', roleEn: 'ML Engineer', descZh: '数据包 Payload 转图像表示，基于 LeNet 训练应用分类模型（测试准确率 96%），开展 ET-BERT 实验并完成 ONNX 导出、C 端推理集成及 DPI 系统接入。', descEn: 'Converted payloads to images for LeNet classification (96% accuracy), tested ET-BERT, exported ONNX, and integrated with C-side inference and DPI systems.' },
+        { id: 'mall-search', period: '2021.10 — 2022.01', titleZh: '商城 APP 搜索优化', titleEn: 'E-Commerce App Search Optimization', roleZh: '大数据算法工程师', roleEn: 'Big Data Algorithm Engineer', descZh: '负责分词纠错、查询补全、领域词库建设、BERT-NER 商品实体抽取及搜索意图识别，提升商品召回与排序效果。', descEn: 'Built query preprocessing, typo correction, autocomplete, domain lexicons, BERT-NER entity extraction, and intent classification.' }
+      ],
+      techGroups: [
+        { id: 'core', catZh: '核心研发技术', catEn: 'Core R&D', items: ['Python','RAG','VideoRAG','Elasticsearch','Embedding','Reranker'] },
+        { id: 'ml', catZh: '算法与多模态', catEn: 'Algorithms & Multimodal', items: ['PyTorch','NLP','CV','Qwen3-VL','Faster-Whisper','OCR','FFmpeg','OpenCV'] },
+        { id: 'eng', catZh: '工程应用与算力', catEn: 'Engineering & Infra', items: ['vLLM','TEI','Ollama','FastAPI','Flask','Docker','Kubernetes','HAMi','ONNX','Ascend','CANN','MindIE'] },
+        { id: 'exp', catZh: '探索性实践', catEn: 'Exploratory Practice', items: ['LLaMA-Factory','LoRA','Agent','Tool Calling','MCP'] }
+      ],
+      techDetails: {
+        Python: { proj:null, zh:'算法研发语言，用于检索服务、评测脚本与模型推理封装。', en:'Programming language for retrieval pipelines, evaluation, and model serving.' },
+        RAG: { proj:'rag', zh:'企业级知识库核心方向：结构化切分、ES 双索引、混合召回与 Reranker 精排。', en:'Enterprise knowledge retrieval covering hierarchical chunking, ES dual indices, hybrid recall, and reranking.' },
+        VideoRAG: { proj:'videorag', zh:'多模态视频检索系统：融合 ASR、OCR、关键帧描述与跨模态重排。', en:'Multimodal video retrieval combining ASR, OCR, frame captions, and cross-modal reranking.' },
+        Elasticsearch: { proj:'rag', zh:'构建全文+向量双索引，支撑千万级文档切片检索与多路召回融合。', en:'Dual full-text and vector indices supporting ~10M document chunks and hybrid recall.' },
+        Embedding: { proj:'rag', zh:'开展多模型对比选型与业务评测，平衡语义召回效果与在线延迟。', en:'Model selection and benchmarking balancing semantic recall quality and serving latency.' },
+        Reranker: { proj:'rag', zh:'用于检索精排及 VideoRAG 跨模态相关性重排，提升 Top-K 命中率。', en:'Used in second-stage text reranking and VideoRAG cross-modal relevance scoring.' },
+        PyTorch: { proj:null, zh:'深度学习模型开发与实验。', en:'Deep learning model development and experimentation.' },
+        NLP: { proj:'mall-search', zh:'用于分词纠错、查询补全、BERT-NER 实体抽取及搜索意图识别。', en:'Applied to query correction, autocomplete, BERT-NER extraction, and search intent classification.' },
+        CV: { proj:'medical', zh:'用于 YOLOv7 防护服穿脱规范检测及多模态视频理解任务。', en:'Applied to YOLOv7 PPE detection and multimodal video understanding.' },
+        'Qwen3-VL': { proj:'videorag', zh:'用于 VideoRAG 多模态重排序优化与视觉语义理解实验。', en:'Used for VideoRAG multimodal reranking optimization and visual semantics.' },
+        'Faster-Whisper': { proj:'videorag', zh:'用于视频入库阶段的语音转写（ASR）与时间戳对齐。', en:'Used for speech transcription (ASR) with timestamp alignment during video ingestion.' },
+        OCR: { proj:'videorag', zh:'提取视频关键帧与文档图片中的文字证据，补充文本索引。', en:'Extracts text evidence from video keyframes and document images.' },
+        FFmpeg: { proj:'videorag', zh:'用于视频轻量压缩预处理与关键帧抽取，降低传输和解码开销。', en:'Lightweight video compression and frame extraction to reduce decode latency.' },
+        OpenCV: { proj:'videorag', zh:'辅助图像预处理与视频帧画面读取分析。', en:'Image preprocessing and video frame inspection.' },
+        vLLM: { proj:'rag', zh:'用于大模型与多模态重排模型的高吞吐推理服务化部署。', en:'High-throughput production serving for LLMs and multimodal rerankers.' },
+        TEI: { proj:'rag', zh:'Hugging Face Text Embeddings Inference，用于 Embedding / Reranker 推理服务化。', en:'Text Embeddings Inference serving for Embedding and Reranker models.' },
+        Ollama: { proj:null, zh:'用于本地模型快速验证与开发调试环境部署。', en:'Local model prototyping and quick validation.' },
+        FastAPI: { proj:null, zh:'算法服务 API 开发。', en:'API development for algorithm services.' },
+        Flask: { proj:'medical', zh:'用于早期视觉检测与小模型推理接口封装。', en:'API wrapper for earlier CV detection services.' },
+        Docker: { proj:'platform', zh:'容器化封装模型推理与检索服务，保障环境一致与跨省交付。', en:'Containerized packaging for consistent cross-province deployment.' },
+        Kubernetes: { proj:'rag', zh:'生产环境容器编排、服务扩缩容与稳定运行保障。', en:'Container orchestration and scaling for production retrieval services.' },
+        HAMi: { proj:null, zh:'GPU 虚拟化与共享调度，提升异构算力资源利用率。', en:'GPU sharing and scheduling to improve compute utilization.' },
+        ONNX: { proj:'traffic', zh:'用于流量分类模型导出及 C 端/DPI 高性能推理集成。', en:'Model export for C-side and DPI inference integration.' },
+        Ascend: { proj:null, zh:'参与华为昇腾国产算力环境下的模型推理适配验证。', en:'Model inference adaptation on Huawei Ascend hardware.' },
+        CANN: { proj:null, zh:'昇腾异构计算架构适配与运行环境调优。', en:'Ascend compute architecture adaptation.' },
+        MindIE: { proj:null, zh:'昇腾推理引擎适配探索与服务化验证。', en:'Ascend inference engine evaluation and adaptation.' },
+        'LLaMA-Factory': { proj:null, zh:'探索性实践：开展大模型 LoRA 微调训练与验证。', en:'Exploratory practice: LoRA fine-tuning and evaluation for LLMs.' },
+        LoRA: { proj:null, zh:'探索性微调实践，聚焦数据构建、参数高效训练与效果验证。', en:'Parameter-efficient fine-tuning practice focused on data prep and validation.' },
+        Agent: { proj:null, zh:'基础能力与探索方向，关注任务拆解与检索工具调用机制。', en:'Foundational exploration in task decomposition and retrieval orchestration.' },
+        'Tool Calling': { proj:null, zh:'基础能力与探索方向，用于理解外部工具与 API 编排规范。', en:'Foundational exploration in structured tool/API invocation.' },
+        MCP: { proj:null, zh:'基础能力与探索方向，关注标准上下文协议与检索能力接入。', en:'Exploratory interest in standardized context protocol integration.' }
+      },
+      experiences: [
+        { companyZh:'广东亿讯科技有限公司', companyEn:'Guangdong Yixun Technology', roleZh:'算法工程师', roleEn:'Algorithm Engineer', periodZh:'2023.01 — 至今 · 武汉', periodEn:'Jan 2023 — Present · Wuhan', current:true, ptsZh:['负责企业级 RAG 与 VideoRAG 核心研发，覆盖知识处理、混合召回、重排序、评测与部署全链路。','负责 Embedding/Reranker 模型选型与效果验证，承担 vLLM/TEI 服务化部署及 K8s 生产运维。','参与 MLOps 平台建设，支持算法标准化接入、AutoML 集成、昇腾适配及 HAMi GPU 调度。'], ptsEn:['Core R&D for Enterprise RAG and VideoRAG.','Embedding/Reranker benchmarking, vLLM/TEI serving, and K8s ops.','MLOps platform, AutoML integration, Ascend adaptation, and HAMi scheduling.'] },
+        { companyZh:'上海叠念信息科技有限公司', companyEn:'Shanghai Dienian Info Tech', roleZh:'机器学习工程师', roleEn:'ML Engineer', periodZh:'2022.07 — 2022.10 · 武汉', periodEn:'Jul 2022 — Oct 2022 · Wuhan', current:false, ptsZh:['参与网络应用流量识别算法研发，完成数据包解析、模型训练、ONNX 导出及 C 端与 DPI 系统集成。'], ptsEn:['Packet parsing, traffic classification, ONNX export, and C-side / DPI integration.'] },
+        { companyZh:'武汉易酒批信息技术有限公司', companyEn:'Wuhan Yijiupi Info Tech', roleZh:'大数据算法工程师', roleEn:'Big Data Algorithm Engineer', periodZh:'2020.12 — 2022.07 · 武汉', periodEn:'Dec 2020 — Jul 2022 · Wuhan', current:false, ptsZh:['负责电商搜索 Query 理解优化（分词纠错、查询补全、词库、BERT-NER 与意图识别）及用户行为数据处理。'], ptsEn:['Query understanding (correction, autocomplete, lexicons, BERT-NER, intent) and behavior pipelines.'] },
+        { companyZh:'武汉工程大学邮电与信息工程学院', companyEn:'Wuhan Inst. of Tech. — Post & Telecom College', roleZh:'计算机科学与技术 · 本科', roleEn:'Bachelor’s degree in Computer Science & Technology', periodZh:'2016.09 — 2020.06 · 武汉', periodEn:'Sep 2016 — Jun 2020 · Wuhan', current:false, ptsZh:[], ptsEn:[] }
+      ],
+      careerPath: [
+        { zh: '搜索优化 / 流量识别 / 视觉检测', en: 'Search / Traffic ML / CV', yr: '2020–2023' },
+        { zh: 'AI 开发平台 / AutoML', en: 'AI Platform / AutoML', yr: '2023' },
+        { zh: '企业级 RAG / VideoRAG', en: 'Enterprise RAG / VideoRAG', yr: '2024–Now', hi: true }
+      ]
+    };
+
+    const TECH_ICONS = {
+      Python: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#3776AB"><path d="M12 2c-5.5 0-5 2.4-5 2.4V7h5v1H5.5S2 7.6 2 12.5s3 4.7 3 4.7h1.8v-2.4s-.1-3 3-3h5.1s2.8 0 2.8-2.7V4.6S18.1 2 12 2z"/></svg>',
+      PyTorch: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#EE4C2C"><path d="M12 2l2.1 2.1-5.6 5.6a5 5 0 1 0 7.1 0l1.4-1.4a7 7 0 1 1-9.9 0L12 2z"/></svg>',
+      Elasticsearch: '<svg width="13" height="13" viewBox="0 0 24 24"><rect x="3" y="4" width="14" height="4" rx="2" fill="#FEC514"/><rect x="3" y="10" width="18" height="4" rx="2" fill="#005571"/><rect x="3" y="16" width="14" height="4" rx="2" fill="#00BFB3"/></svg>',
+      Docker: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#2496ED"><path d="M4 11h3v3H4v-3zm4 0h3v3H8v-3zm4 0h3v3h-3v-3zm-4-4h3v3H8V7zm4 0h3v3h-3V7z"/></svg>',
+      Kubernetes: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#326CE5"><path d="M12 2l8.5 4.2v8.5L12 22l-8.5-7.3V6.2L12 2z"/></svg>',
+      FastAPI: '<svg width="13" height="13" viewBox="0 0 24 24" fill="#009688"><circle cx="12" cy="12" r="10"/><path d="M13 6l-5 7h4l-1 5 5-7h-4l1-5z" fill="#fff"/></svg>',
+      Flask: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v5l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg>',
+      ONNX: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5B6770" stroke-width="2"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/></svg>'
+    };
+    const SEMANTIC_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>';
+
+    let currentLang = safeStorage.get('eq-v74-lang', 'zh')==='en'?'en':'zh';
+    let activeSkillCat = 'all';
+    let selectedTech = null;
+    let lastFocusedEl = null;
+
+    function renderHeroMetrics() {
+      document.getElementById('hero-name-main').textContent = currentLang === 'zh' ? '秦伟' : 'Eric Qin';
+      document.getElementById('hero-name-sub').textContent = currentLang === 'zh' ? 'Eric Qin' : '秦伟 · Wuhan, China';
+      document.getElementById('hero-metrics-bar').innerHTML = DATA.heroMetrics.map(m => `<div><div class="metric-val">${m.val}</div><div class="metric-label">${currentLang === 'zh' ? m.zh : m.en}</div></div>`).join('');
+      document.getElementById('card-matrix-grid').innerHTML = DATA.cardMatrix.map(c => `<div class="matrix-cell"><strong>${currentLang === 'zh' ? c.tZh : c.tEn}</strong><span class="muted">${currentLang === 'zh' ? c.dZh : c.dEn}</span></div>`).join('');
+    }
+    function renderProjects() {
+      document.getElementById('featured-projects-container').innerHTML = DATA.featured.map(p => {
+        const title = currentLang === 'zh' ? p.titleZh : p.titleEn, badge = currentLang === 'zh' ? p.badgeZh : p.badgeEn, role = currentLang === 'zh' ? p.roleZh : p.roleEn, period = currentLang === 'zh' ? p.period : p.periodEn, summary = currentLang === 'zh' ? p.summaryZh : p.summaryEn, list = (currentLang === 'zh' ? p.highlightsZh : p.highlightsEn).map(h => `<li>${h}</li>`).join(''), cta = I18N[currentLang]['proj.viewCase'];
+        if (p.layout === 'rag') return `<article class="surface" id="proj-${p.id}" style="overflow:hidden;"><div class="proj-rag"><div class="proj-main"><div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="pill pill-accent">${badge}</span><span class="mono muted" style="font-size:11px;">${period}</span></div><h3 class="proj-title">${title}</h3><div class="mono muted" style="font-size:12px;">${role}</div><p style="font-size:13.5px;color:var(--text-secondary);margin:12px 0 0;">${summary}</p><ul class="proj-list">${list}</ul></div><div class="proj-side"><div class="eval-grid">${p.metrics.map(m => `<div class="eval-box"><div class="ev-val">${m.val}</div><div class="ev-lbl">${currentLang === 'zh' ? m.zh : m.en}</div></div>`).join('')}</div><div style="display:flex;justify-content:flex-end;"><button type="button" class="btn btn-outline btn-sm" onclick="openCaseStudy('${p.id}',this)">${cta}</button></div></div></div></article>`;
+        if (p.layout === 'videorag') return `<article class="surface proj-vr" id="proj-${p.id}"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;"><div><div style="display:flex;flex-wrap:wrap;gap:8px;"><span class="pill pill-accent">${badge}</span><span class="mono muted" style="font-size:11px;">${period}</span></div><h3 class="proj-title">${title}</h3><div class="mono muted" style="font-size:12px;">${role}</div></div><button type="button" class="btn btn-outline btn-sm" onclick="openCaseStudy('${p.id}',this)">${cta}</button></div><p style="font-size:13.5px;color:var(--text-secondary);margin:12px 0 0;">${summary}</p><div class="proj-vr-strip">${p.metrics.map(m => `<div class="eval-box"><div class="ev-val">${m.val}</div><div class="ev-lbl">${currentLang === 'zh' ? m.zh : m.en}</div></div>`).join('')}</div><ul class="proj-list">${list}</ul></article>`;
+        return `<article class="surface" id="proj-${p.id}" style="overflow:hidden;"><div class="proj-plat"><div class="proj-stat-pane"><div><span class="pill pill-accent">${badge}</span><div class="mono accent" style="font-size:40px;font-weight:750;margin-top:16px;">700+</div><div class="muted" style="font-size:12px;">${currentLang === 'zh' ? '平台注册模型规模（非个人开发）' : 'Registered models (platform total)'}</div></div><div class="mono muted" style="font-size:11px;">${period}</div></div><div class="proj-main"><h3 class="proj-title" style="margin-top:0;">${title}</h3><div class="mono muted" style="font-size:12px;">${role}</div><p style="font-size:13.5px;color:var(--text-secondary);margin:12px 0 0;">${summary}</p><ul class="proj-list">${list}</ul><div style="display:flex;justify-content:flex-end;margin-top:16px;"><button type="button" class="btn btn-outline btn-sm" onclick="openCaseStudy('${p.id}',this)">${cta}</button></div></div></div></article>`;
+      }).join('');
+      document.getElementById('additional-projects-container').innerHTML = DATA.additional.map(p => `<article class="surface compact-card" id="proj-${p.id}"><div><div class="mono muted" style="font-size:11px;">${p.period}</div><h4 style="font-size:16px;font-weight:660;margin:8px 0 4px;">${currentLang === 'zh' ? p.titleZh : p.titleEn}</h4><div class="mono accent" style="font-size:11px;margin-bottom:10px;">${currentLang === 'zh' ? p.roleZh : p.roleEn}</div><p style="font-size:13px;color:var(--text-secondary);margin:0;">${currentLang === 'zh' ? p.descZh : p.descEn}</p></div></article>`).join('');
+    }
+    function updateTechDetailDrawer(name) {
+      const d = DATA.techDetails[name]; if (!d) return;
+      document.getElementById('tech-detail-title').textContent = name;
+      document.getElementById('tech-detail-body').textContent = currentLang === 'zh' ? d.zh : d.en;
+      const lbl = currentLang === 'zh' ? '查看关联项目 →' : 'View related project →';
+      document.getElementById('tech-detail-link').innerHTML = !d.proj ? '' : `<a href="#proj-${d.proj}" class="mono accent" style="font-size:12px;font-weight:600;">${lbl}</a>`;
+      document.getElementById('tech-detail-drawer').classList.add('open');
+    }
+    function renderTechStack() {
+      const fbar = document.getElementById('skill-filter-bar');
+      fbar.innerHTML = `<button type="button" class="filter-btn ${activeSkillCat === 'all' ? 'active' : ''}" data-cat="all">${currentLang === 'zh' ? '全部' : 'All'}</button>` + DATA.techGroups.map(g => `<button type="button" class="filter-btn ${activeSkillCat === g.id ? 'active' : ''}" data-cat="${g.id}">${currentLang === 'zh' ? g.catZh : g.catEn}</button>`).join('');
+      fbar.querySelectorAll('.filter-btn').forEach(b => b.addEventListener('click', () => { activeSkillCat = b.dataset.cat;
+        document.getElementById('tech-detail-close').click();
+        renderTechStack();
+        fbar.querySelector('.active').focus({preventScroll:true}); }));
+      const shown = activeSkillCat === 'all' ? DATA.techGroups : DATA.techGroups.filter(g => g.id === activeSkillCat);
+      document.getElementById('tech-stack-container').innerHTML = shown.map(g => `<div class="surface stack-card"><div class="mono accent" style="font-size:11.5px;font-weight:600;">${currentLang === 'zh' ? g.catZh : g.catEn}</div><div class="stack-chips">${g.items.map(i => `<button type="button" class="tech-badge ${selectedTech===i?'selected':''}" data-tech="${i}">${TECH_ICONS[i] || SEMANTIC_ICON}<span>${i}</span></button>`).join('')}</div></div>`).join('');
+      document.querySelectorAll('.tech-badge').forEach(btn => btn.addEventListener('click', () => {
+        selectedTech = btn.dataset.tech;
+        document.querySelectorAll('.tech-badge').forEach(b => b.classList.toggle('selected', b.dataset.tech === selectedTech));
+        updateTechDetailDrawer(selectedTech);
+      }));
+      if (selectedTech) updateTechDetailDrawer(selectedTech);
+    }
+    document.getElementById('tech-detail-close').addEventListener('click', () => { selectedTech = null; document.getElementById('tech-detail-drawer').classList.remove('open'); document.querySelectorAll('.tech-badge').forEach(b => b.classList.remove('selected')); });
+    function renderExperience() {
+      document.getElementById('experience-container').innerHTML = DATA.experiences.map(e => `<div class="tl-item"><span class="tl-dot ${e.current ? 'current' : ''}"></span><div class="tl-head"><h3 class="tl-role">${currentLang === 'zh' ? e.companyZh : e.companyEn} · <span class="accent">${currentLang === 'zh' ? e.roleZh : e.roleEn}</span></h3><span class="tl-date">${currentLang === 'zh' ? e.periodZh : e.periodEn}</span></div>${(currentLang === 'zh' ? e.ptsZh : e.ptsEn).length ? `<ul class="proj-list">${(currentLang === 'zh' ? e.ptsZh : e.ptsEn).map(pt => `<li>${pt}</li>`).join('')}</ul>` : ''}</div>`).join('');
+      document.getElementById('career-path-box').innerHTML = DATA.careerPath.map(c => `<div style="display:flex;justify-content:space-between;gap:8px;"><span>${currentLang === 'zh' ? c.zh : c.en}</span><span class="mono ${c.hi ? 'accent' : 'muted'}">${c.yr}</span></div>`).join('');
+    }
+
+    const RAG_NODES = {
+      query: { edges:['e-q-b','e-q-d','e-q-k'], tZh:'Query Input · 查询输入', tEn:'Query Input', dZh:'接收自然语言查询并并行触发 BM25、Dense 与 Keyword 三路召回。', dEn:'Fans out to BM25, Dense, and Keyword recall paths.' },
+      bm25: { edges:['e-q-b','e-b-f'], tZh:'BM25 Recall · 全文召回', tEn:'BM25 Recall', dZh:'基于 Elasticsearch 全文索引执行词频匹配。', dEn:'Term-frequency matching via Elasticsearch.' },
+      dense: { edges:['e-q-d','e-d-f'], tZh:'Dense Recall · 向量召回', tEn:'Dense Recall', dZh:'基于 Embedding 向量检索捕捉语义相近切片。', dEn:'Semantic vector similarity retrieval.' },
+      keyword: { edges:['e-q-k','e-k-f'], tZh:'Keyword Recall · 关键词召回', tEn:'Keyword Recall', dZh:'针对业务术语与关键字段执行精确匹配。', dEn:'Exact term/ID matching.' },
+      fusion: { edges:['e-b-f','e-d-f','e-k-f','e-f-r'], tZh:'RRF / Weighted Fusion · 融合去重', tEn:'RRF / Weighted Fusion', dZh:'合并多路召回结果并去重，支持检索参数热配置。', dEn:'Merges and deduplicates multi-path results.' },
+      rerank: { edges:['e-f-r','e-r-c'], tZh:'Reranker · 交叉编码精排', tEn:'Reranker', dZh:'对候选切片进行语义重排序，提升 Top-K 证据相关性。', dEn:'Cross-encoder reranking for Top-K precision.' },
+      context: { edges:['e-r-c'], tZh:'Context / Evidence · 上下文输出', tEn:'Context / Evidence', dZh:'结合相邻切片与标题层级补充上下文证据。', dEn:'Expands adjacent chunks and heading paths.' }
+    };
+    let activeRagNode = 'fusion';
+    function selectRagNode(id) {
+      activeRagNode = id; const info = RAG_NODES[id];
+      document.querySelectorAll('.rag-node').forEach(n => { const r = n.querySelector('rect'), a = n.dataset.node === id; r.setAttribute('stroke', a ? 'var(--accent)' : 'var(--border-strong)'); r.setAttribute('stroke-width', a ? '2.2' : '1.4'); n.setAttribute('aria-pressed', String(a)); });
+      document.querySelectorAll('#rag-arch-panel .rag-edge').forEach(e => { const l = info.edges.includes(e.id); e.classList.toggle('lit', l); e.classList.toggle('dim', !l); });
+      document.getElementById('rag-node-title').textContent = currentLang === 'zh' ? info.tZh : info.tEn;
+      document.getElementById('rag-node-desc').textContent = currentLang === 'zh' ? info.dZh : info.dEn;
+    }
+    document.querySelectorAll('.rag-node').forEach(n => {
+      n.addEventListener('click', () => selectRagNode(n.dataset.node));
+      n.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); selectRagNode(n.dataset.node); } });
+    });
+
+    /* VideoRAG Explorer V8.0-RC2: 4 distinct SVG scenes + dynamic query-dependent scoring */
+    const VR_SVG = [
+      `<svg viewBox="0 0 560 190" width="100%"><rect width="560" height="190" fill="#111318"/><rect x="20" y="20" width="520" height="150" rx="8" fill="#181B24" stroke="#2D3242"/><text x="36" y="46" font-family="monospace" font-size="11" fill="#A1A1AA">MONITORING · ALERT CONSOLE (SIMULATED)</text><polyline points="36,132 110,126 175,130 240,68 295,120 370,124 440,118 510,122" fill="none" stroke="#EF4444" stroke-width="2.5"/><rect x="210" y="54" width="140" height="24" rx="4" fill="rgba(239,68,68,0.2)" stroke="#EF4444"/><text x="280" y="70" text-anchor="middle" font-family="monospace" font-size="10" fill="#FCA5A5">PACKET_LOSS ALERT</text><text x="36" y="156" font-family="monospace" font-size="10" fill="#7C8292">00:00 — 00:48 · SIMULATED FRAME 01</text></svg>`,
+      `<svg viewBox="0 0 560 190" width="100%"><rect width="560" height="190" fill="#0F1117"/><rect x="20" y="20" width="520" height="150" rx="8" fill="#161922" stroke="#343A4A"/><text x="36" y="46" font-family="monospace" font-size="11" fill="#A78BFA">OPTICAL_DIAG_TERM · SSH SESSION (SIMULATED)</text><text x="36" y="78" font-family="monospace" font-size="12" fill="#E4E4E7">$ show interface optical-power pon-0/1/4</text><rect x="36" y="92" width="488" height="32" rx="4" fill="rgba(124,58,237,0.18)" stroke="#7C3AED"/><text x="48" y="112" font-family="monospace" font-size="12" fill="#FDE68A">RxPower: -28.6 dBm  [THRESHOLD: -24.0 dBm · LOW]</text><text x="36" y="154" font-family="monospace" font-size="10" fill="#7C8292">00:49 — 02:15 · SIMULATED FRAME 02</text></svg>`,
+      `<svg viewBox="0 0 560 190" width="100%"><rect width="560" height="190" fill="#111318"/><rect x="20" y="20" width="520" height="150" rx="8" fill="#171A21" stroke="#2D3242"/><text x="36" y="46" font-family="monospace" font-size="11" fill="#A1A1AA">DEVICE RACK · FIBER PATCH SWAP (SIMULATED)</text><rect x="52" y="70" width="210" height="66" rx="6" fill="#232732" stroke="#3F4558"/><circle cx="88" cy="103" r="8" fill="#10B981"/><circle cx="122" cy="103" r="8" fill="#10B981"/><circle cx="156" cy="103" r="8" fill="#7C3AED"/><path d="M 156 103 C 190 150, 290 150, 340 103" fill="none" stroke="#10B981" stroke-width="3"/><rect x="310" y="76" width="194" height="54" rx="6" fill="rgba(16,185,129,0.14)" stroke="#10B981"/><text x="407" y="108" text-anchor="middle" font-family="monospace" font-size="12" font-weight="700" fill="#6EE7B7">LINK STATUS: NORMAL</text><text x="36" y="156" font-family="monospace" font-size="10" fill="#7C8292">02:16 — 03:40 · SIMULATED FRAME 03</text></svg>`,
+      `<svg viewBox="0 0 560 190" width="100%"><rect width="560" height="190" fill="#111318"/><rect x="20" y="20" width="520" height="150" rx="8" fill="#181B24" stroke="#2D3242"/><text x="36" y="46" font-family="monospace" font-size="11" fill="#A1A1AA">TICKET ARCHIVE · WORKFLOW CLOSED (SIMULATED)</text><rect x="36" y="66" width="320" height="72" rx="6" fill="#202430" stroke="#343A4A"/><text x="52" y="92" font-family="monospace" font-size="11.5" fill="#F4F4F5">INC-2026-DEMO-04 · Resolved</text><text x="52" y="114" font-family="monospace" font-size="10.5" fill="#A1A1AA">Summary: Swapped patch cord, verified RxPower.</text><rect x="380" y="76" width="136" height="52" rx="6" fill="rgba(124,58,237,0.16)" stroke="#A78BFA"/><text x="448" y="106" text-anchor="middle" font-family="monospace" font-size="11.5" font-weight="700" fill="#DDD6FE">CLOSED ✓</text><text x="36" y="156" font-family="monospace" font-size="10" fill="#7C8292">03:41 — 04:20 · SIMULATED FRAME 04</text></svg>`
+    ];
+    const VR_Q = [
+      { zh:'“接收光功率异常告警排查”', en:'"Low Rx optical power alert"', scores:[0.76, 0.94, 0.62, 0.48], defaultClip:1 },
+      { zh:'“更换尾纤后链路恢复状态”', en:'"Link recovery after fiber swap"', scores:[0.44, 0.68, 0.95, 0.64], defaultClip:2 },
+      { zh:'“监控面板丢包告警触发”', en:'"Monitoring packet loss alert"', scores:[0.93, 0.70, 0.46, 0.41], defaultClip:0 },
+      { zh:'“工单闭环与归档总结”', en:'"Ticket closure and archive"', scores:[0.38, 0.52, 0.69, 0.92], defaultClip:3 }
+    ];
+    const VR_C = [
+      { id:0, s:0, e:48, l:'00:00–00:48', tZh:'监控告警触发', tEn:'Monitoring Alert', asrZh:'“监控面板检测到主用链路丢包并触发告警。”', asrEn:'"Packet loss detected on primary link."', ocr:'ALERT: LINK_01 PACKET_LOSS', cZh:'监控大屏红色折线尖峰与告警弹窗同时出现（模拟画面）。', cEn:'Dashboard showing red spike and alert banner (simulated).' },
+      { id:1, s:49, e:135, l:'00:49–02:15', tZh:'运维终端光功率诊断', tEn:'Optical Power Terminal', asrZh:'“切换至光功率诊断页面，核查接收光功率阈值。”', asrEn:'"Checking RxPower diagnostics in terminal."', ocr:'RxPower: -28.6 dBm (LOW)', cZh:'运维终端高亮显示异常接收光功率数值行（模拟画面）。', cEn:'Terminal highlighting abnormal RxPower row (simulated).' },
+      { id:2, s:136, e:220, l:'02:16–03:40', tZh:'机房尾纤更换恢复', tEn:'Fiber Patch Swap', asrZh:'“清洁法兰盘并更换尾纤，链路恢复正常。”', asrEn:'"Patch cord replaced; link back to normal."', ocr:'LINK STATUS: NORMAL', cZh:'设备跳线操作画面随后显示绿色正常状态（模拟画面）。', cEn:'Rack patch panel with green link status (simulated).' },
+      { id:3, s:221, e:260, l:'03:41–04:20', tZh:'工单闭环归档', tEn:'Ticket Closure', asrZh:'“故障已闭环处理，记录归档至知识库。”', asrEn:'"Incident closed and archived to KB."', ocr:'TICKET CLOSED', cZh:'工单系统关闭页面，展示摘要卡片（模拟画面）。', cEn:'Ticket closure view with summary card (simulated).' }
+    ];
+    let vrQ = 0, vrC = 1; const waveH = [25,40,35,65,85,50,30,90,75,60,45,80,95,70,40,30,60,85,55,35,25,50,70,45];
+    const fmtT = s => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    for(const [container,key] of [['vr-query-bar','qi'],['vr-thumb-strip','ti'],['vr-candidates','ci']]){
+      document.getElementById(container).addEventListener('click',event=>{
+        const button=event.target.closest('button');
+        if(!button)return;
+        const index=Number(button.dataset[key]);
+        if(key==='qi') vrQ=index;
+        vrC=key==='qi'?VR_Q[index].defaultClip:index;
+        document.getElementById('vr-scrubber').value=VR_C[vrC].s+10;
+        renderVR();
+      });
+    }
+    function renderVR() {
+      const qObj = VR_Q[vrQ];
+      const previous=document.activeElement;
+      const key=['qi','ci','ti'].find(k=>previous.hasAttribute('data-'+k));
+      document.getElementById('vr-query-bar').innerHTML = VR_Q.map((q,i) => `<button type="button" aria-pressed="${i===vrQ}" class="vr-query-btn ${i===vrQ?'active':''}" data-qi="${i}">${currentLang==='zh'?q.zh:q.en}</button>`).join('');
+      const cur = VR_C[vrC];
+      document.getElementById('vr-frame-svg-wrap').innerHTML = VR_SVG[vrC];
+      document.getElementById('vr-thumb-strip').innerHTML = VR_C.map((c,i) => `<button type="button" aria-pressed="${i===vrC}" class="vr-thumb ${i===vrC?'active':''}" data-ti="${i}"><span class="mono ${i===vrC?'accent':'muted'}" style="font-size:10px;">F0${i+1} · ${c.l.split('–')[0]}</span><span style="display:block;font-size:11px;font-weight:600;margin-top:2px;">${currentLang==='zh'?c.tZh:c.tEn}</span></button>`).join('');
+      document.getElementById('vr-asr-text').textContent = currentLang==='zh'?cur.asrZh:cur.asrEn;
+      document.getElementById('vr-ocr-text').textContent = cur.ocr;
+      document.getElementById('vr-frame-text').textContent = currentLang==='zh'?cur.cZh:cur.cEn;
+      document.getElementById('vr-time-readout').textContent = `${fmtT(+document.getElementById('vr-scrubber').value)} / 04:20`;
+      document.getElementById('vr-waveform').innerHTML = waveH.map((h,i) => { const p = i/waveH.length; return `<span class="vr-bar ${p>=cur.s/260&&p<=cur.e/260?'hit':''}" style="height:${h}%;"></span>`; }).join('');
+      const ranked = VR_C.map(c => ({ ...c, sim: qObj.scores[c.id] })).sort((a,b) => b.sim - a.sim);
+      document.getElementById('vr-candidates').innerHTML = ranked.map((c,rank) => `<button type="button" aria-pressed="${c.id===vrC}" class="vr-cand ${c.id===vrC?'active':''}" data-ci="${c.id}"><span style="display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;"><span class="${c.id===vrC?'accent':'muted'}">#${rank+1} · ${c.l}</span><span>${c.sim.toFixed(2)}</span></span><span style="display:block;font-size:12.5px;font-weight:600;margin-top:3px;">${currentLang==='zh'?c.tZh:c.tEn}</span></button>`).join('');
+      if(key) document.querySelector('[data-'+key+'="'+previous.dataset[key]+'"]').focus({preventScroll:true});
+    }
+    document.getElementById('vr-scrubber').addEventListener('input', e => { const v = +e.target.value; document.getElementById('vr-time-readout').textContent = `${fmtT(v)} / 04:20`; const idx = VR_C.findIndex(c => v>=c.s && v<=c.e); if (idx !== -1 && idx !== vrC) { vrC = idx; renderVR(); } });
+
+    /* RAG Playground V8.0-RC2: Top-K candidate subset + rank delta badges + longest-branch parallel recall */
+    const PG_DOCS = [
+      { id:'d1', zh:'[模拟] 光猫 LOS 红灯排查规范', en:'[Sim] ONT LOS Red Light Guide', bm25:0.92, dense:0.72, rerank:0.96 },
+      { id:'d2', zh:'[模拟] ONU 光功率异常处置手册', en:'[Sim] ONU RxPower Runbook', bm25:0.61, dense:0.94, rerank:0.92 },
+      { id:'d3', zh:'[模拟] FTTR 组网掉线复位步骤', en:'[Sim] FTTR Reset Steps', bm25:0.76, dense:0.84, rerank:0.81 },
+      { id:'d4', zh:'[模拟] 错误码 651/678 常见说明', en:'[Sim] Error 651/678 Notes', bm25:0.87, dense:0.58, rerank:0.70 }
+    ];
+    let pgMode = 'rrf';
+    function renderFlipList(id, items, fn, hi, droppedIds = new Set(), deltaMap = null) {
+      const el = document.getElementById(id), first = new Map();
+      const animate=el.childElementCount && !matchMedia('(prefers-reduced-motion:reduce)').matches && el.checkVisibility?.() && el.getBoundingClientRect().top<innerHeight;
+      if(animate) el.querySelectorAll('.pg-item').forEach(n => first.set(n.dataset.id, n.getBoundingClientRect().top));
+      el.innerHTML = items.map((d,i) => {
+        const isDrop = droppedIds.has(d.id);
+        let deltaHtml = '';
+        if (deltaMap && deltaMap.has(d.id)) {
+          const dv = deltaMap.get(d.id);
+          if (dv > 0) deltaHtml = `<span class="delta-badge delta-up">↑${dv}</span>`;
+          else if (dv < 0) deltaHtml = `<span class="delta-badge delta-dn">↓${Math.abs(dv)}</span>`;
+        }
+        return `<div class="pg-item ${hi&&i===0?'top':''} ${isDrop?'dropped':''}" data-id="${d.id}"><div style="display:flex;justify-content:space-between;gap:6px;align-items:center;"><span style="">${i+1}. ${currentLang==='zh'?d.zh:d.en}${deltaHtml}</span><span class="mono ${hi&&i===0?'accent':'muted'}" style="font-size:11px;flex-shrink:0;">${fn(d)}</span></div></div>`;
+      }).join('');
+      el.querySelectorAll('.pg-item').forEach(n => { const o = first.get(n.dataset.id); if (o !== undefined) { const delta = o - n.getBoundingClientRect().top; if (Math.abs(delta)>1) n.animate([{transform:`translateY(${delta}px)`},{transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(0.22,1,0.36,1)'}); } });
+    }
+    function renderPlayground() {
+      const dw = +document.getElementById('pg-slider').value / 100, bw = 1 - dw, rr = document.getElementById('pg-rerank-toggle').checked, topk = +document.getElementById('pg-topk').value;
+      document.getElementById('pg-bm25-pct').textContent = `${Math.round(bw*100)}%`; document.getElementById('pg-dense-pct').textContent = `${Math.round(dw*100)}%`;
+      document.getElementById('pg-fusion-head').textContent = pgMode==='rrf'?'3. RRF Fusion':'3. Weighted Fusion';
+      document.getElementById('pg-rerank-head').textContent = rr ? `4. Reranker (Top-${topk})` : `4. Fusion (Top-${topk})`;
+      document.getElementById('pg-rerank-lat').textContent = rr?'110ms':'OFF';
+      document.getElementById('pg-lat-summary').textContent = `max(38,76)=76ms + Fusion 18ms + Rerank ${rr?'110ms':'0ms'} = ${Math.max(38,76)+18+(rr?110:0)}ms`;
+      const b = [...PG_DOCS].sort((x,y)=>y.bm25-x.bm25), d = [...PG_DOCS].sort((x,y)=>y.dense-x.dense);
+      const f = PG_DOCS.map(x => ({ ...x, fusion: pgMode==='rrf' ? 1/(60+b.indexOf(x)+1)+1/(60+d.indexOf(x)+1) : x.bm25*bw+x.dense*dw })).sort((x,y)=>y.fusion-x.fusion);
+      const kept = f.slice(0, topk), droppedIds = new Set(f.slice(topk).map(x => x.id));
+      const fin = rr ? [...kept].sort((x,y)=>y.rerank-x.rerank) : kept;
+      const deltaMap = new Map();
+      if (rr) fin.forEach((doc, newIdx) => deltaMap.set(doc.id, f.findIndex(x=>x.id===doc.id) - newIdx));
+      renderFlipList('pg-list-bm25', b, x=>x.bm25.toFixed(2), false);
+      renderFlipList('pg-list-dense', d, x=>x.dense.toFixed(2), false);
+      renderFlipList('pg-list-fusion', f, x=>x.fusion.toFixed(pgMode==='rrf'?4:3), !rr, droppedIds);
+      renderFlipList('pg-list-rerank', fin, x=>(rr?x.rerank:x.fusion).toFixed(rr?2:(pgMode==='rrf'?4:3)), rr, new Set(), deltaMap);
+    }
+    document.getElementById('mode-rrf').addEventListener('click', () => { pgMode='rrf'; document.getElementById('mode-rrf').classList.add('active'); document.getElementById('mode-weighted').classList.remove('active'); document.getElementById('pg-slider').disabled=true; renderPlayground(); });
+    document.getElementById('mode-weighted').addEventListener('click', () => { pgMode='weighted'; document.getElementById('mode-weighted').classList.add('active'); document.getElementById('mode-rrf').classList.remove('active'); document.getElementById('pg-slider').disabled=false; renderPlayground(); });
+    let frame;
+    document.getElementById('pg-slider').addEventListener('input', ()=>{
+      cancelAnimationFrame(frame);
+      frame=requestAnimationFrame(renderPlayground);
+    });
+    document.getElementById('pg-topk').addEventListener('change', renderPlayground);
+    document.getElementById('pg-rerank-toggle').addEventListener('change', renderPlayground);
+
+    function applyLanguage() {
+      document.documentElement.lang = currentLang==='zh'?'zh-CN':'en';
+      document.getElementById('lang-toggle').textContent = currentLang==='zh'?'EN':'中';
+      document.querySelectorAll('[data-i18n]').forEach(el => { const v = I18N[currentLang][el.dataset.i18n]; if (v) el.textContent = v; });
+      document.querySelectorAll('[data-aria]').forEach(el => { const v = I18N[currentLang][el.dataset.aria]; if (v) el.setAttribute(el.id==='dev-card'?'aria-description':'aria-label', v); });
+      document.querySelectorAll('[data-placeholder]').forEach(el => { const v = I18N[currentLang][el.dataset.placeholder]; if (v) el.setAttribute('placeholder', v); });
+      renderHeroMetrics(); renderProjects(); renderTechStack(); renderExperience(); selectRagNode(activeRagNode); renderVR(); renderPlayground();
+      safeStorage.set('eq-v74-lang', currentLang);
+    }
+    function updateThemeIcon() {
+      const dark = document.documentElement.classList.contains('dark');
+      document.getElementById('theme-icon').innerHTML = dark ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>' : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+    updateThemeIcon();
+    document.getElementById('theme-toggle').addEventListener('click', () => { document.documentElement.classList.toggle('dark'); safeStorage.set('eq-v74-theme', document.documentElement.classList.contains('dark')?'dark':'light'); updateThemeIcon(); });
+    document.getElementById('lang-toggle').addEventListener('click', () => { currentLang = currentLang==='zh'?'en':'zh'; applyLanguage(); });
+    document.getElementById('shortcut-hint').textContent = /Mac|iPhone|iPad/i.test(navigator.platform||navigator.userAgent)?'⌘K':'Ctrl+K';
+
+    const mBtn = document.getElementById('mobile-menu-btn'), mDrw = document.getElementById('mobile-drawer');
+    function closeMenu(){mDrw.classList.remove('open');mBtn.setAttribute('aria-expanded','false');}
+    matchMedia('(min-width:1024px)').addEventListener('change', closeMenu);
+    mBtn.addEventListener('click', () => mBtn.setAttribute('aria-expanded', String(mDrw.classList.toggle('open'))));
+    mDrw.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mDrw.classList.remove('open'); mBtn.setAttribute('aria-expanded','false'); }));
+
+    const tC = document.getElementById('tab-card'), tA = document.getElementById('tab-arch'), vC = document.getElementById('hero-view-card'), vA = document.getElementById('hero-view-arch'), fB = document.getElementById('hero-flip-btn'), cIn = document.getElementById('dev-card-inner');
+    tC.addEventListener('click', () => { tC.classList.add('active'); tA.classList.remove('active'); vC.classList.remove('is-hidden'); vA.classList.add('is-hidden'); fB.style.visibility='visible'; });
+    tA.addEventListener('click', () => { tA.classList.add('active'); tC.classList.remove('active'); vA.classList.remove('is-hidden'); vC.classList.add('is-hidden'); fB.style.visibility='hidden'; });
+    function syncTabs(){
+      for(const [tab,panel] of [[tA,vA],[tC,vC]]){
+        panel.inert=panel.classList.contains('is-hidden');
+        tab.setAttribute('aria-selected',String(!panel.inert));
+        tab.setAttribute('aria-controls',panel.id);
+        tab.tabIndex=panel.inert?-1:0;
+        panel.setAttribute('role','tabpanel');
+        panel.setAttribute('aria-labelledby',tab.id);
+      }
+    }
+    syncTabs();
+    for(const tab of [tA,tC]){
+      tab.addEventListener('click',syncTabs);
+      tab.addEventListener('keydown',e=>{
+        if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+          e.preventDefault();
+          const next=e.key==='Home'?tC:e.key==='End'?tA:tab===tA?tC:tA;
+          next.click();next.focus();
+        }
+      });
+    }
+    const doFlip = () => {
+      const flipped=cIn.classList.toggle('is-flipped');
+      cIn.parentElement.setAttribute('aria-pressed',String(flipped));
+      [...cIn.children].forEach((face,i)=>face.setAttribute('aria-hidden',String(i!==Number(flipped))));
+    };
+    document.getElementById('dev-card').addEventListener('click', doFlip);
+    document.getElementById('dev-card').addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') { e.preventDefault(); doFlip(); } });
+    fB.addEventListener('click', doFlip);
+
+    /* Modals with strict mutual exclusion, focus trap & scroll lock */
+    const pModal = document.getElementById('project-modal');
+    const cModal = document.getElementById('cmd-modal'), cInput = document.getElementById('cmd-input'), cList = document.getElementById('cmd-list');
+    let cmdSel = 0;
+
+    function syncScrollLock() {
+      const anyOpen = pModal.classList.contains('open') || cModal.classList.contains('open');
+      if (anyOpen) closeMenu();
+      for(const el of document.querySelectorAll('body > :is(main,header,footer,#mobile-drawer)')) el.inert=anyOpen;
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+    function trapFocus(e, modal) {
+      if (e.key !== 'Tab' || !modal.classList.contains('open')) return;
+      const focusables = modal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    pModal.addEventListener('keydown', e => trapFocus(e, pModal));
+    cModal.addEventListener('keydown', e => trapFocus(e, cModal));
+
+    function openCaseStudy(id, trigger) {
+      const p = DATA.featured.find(x => x.id === id); if (!p) return;
+      closeCmd();
+      lastFocusedEl = trigger || document.activeElement; const cs = p.caseStudy;
+      document.getElementById('project-modal-body').innerHTML = `<span class="pill pill-accent">${currentLang==='zh'?p.badgeZh:p.badgeEn}</span><h3 id="modal-title" style="font-size:22px;font-weight:700;margin:12px 0 4px;">${currentLang==='zh'?p.titleZh:p.titleEn}</h3><div class="mono muted" style="font-size:12px;margin-bottom:18px;">${currentLang==='zh'?p.roleZh:p.roleEn} · ${currentLang==='zh'?p.period:p.periodEn}</div><div style="display:flex;flex-direction:column;gap:14px;font-size:13.5px;color:var(--text-secondary);"><div><strong style="color:var(--text-primary);">${currentLang==='zh'?'项目背景：':'Background: '}</strong>${currentLang==='zh'?cs.bgZh:cs.bgEn}</div><div><strong style="color:var(--text-primary);">${currentLang==='zh'?'技术挑战：':'Challenge: '}</strong>${currentLang==='zh'?cs.chZh:cs.chEn}</div><div><strong style="color:var(--text-primary);">${currentLang==='zh'?'个人职责：':'Role: '}</strong>${currentLang==='zh'?cs.roleZh:cs.roleEn}</div><div><strong style="color:var(--text-primary);">${currentLang==='zh'?'核心成果：':'Results: '}</strong><ul class="proj-list">${(currentLang==='zh'?cs.resZh:cs.resEn).map(r=>`<li>${r}</li>`).join('')}</ul></div></div>`;
+      pModal.classList.add('open'); pModal.querySelector('.modal-box').scrollTop=0; syncScrollLock(); document.getElementById('project-modal-close').focus();
+    }
+    function closeProjectModal() { if (!pModal.classList.contains('open')) return; pModal.classList.remove('open'); syncScrollLock(); if (lastFocusedEl) lastFocusedEl.focus(); }
+    document.getElementById('project-modal-close').addEventListener('click', closeProjectModal);
+    pModal.addEventListener('click', e => { if (e.target===pModal) closeProjectModal(); });
+
+    function buildCmd() {
+      const items = [
+        { g:'Nav', l:currentLang==='zh'?'核心能力':'Core Capabilities', a:()=>location.hash='#strengths' },
+        { g:'Nav', l:currentLang==='zh'?'精选项目':'Selected Work', a:()=>location.hash='#projects' },
+        { g:'Nav', l:currentLang==='zh'?'交互实验室':'Interactive Lab', a:()=>location.hash='#lab' },
+        { g:'Nav', l:currentLang==='zh'?'技术栈':'Tech Stack', a:()=>location.hash='#skills' },
+        { g:'Nav', l:currentLang==='zh'?'工作经历与教育背景':'Experience', a:()=>location.hash='#experience' },
+        ...DATA.featured.map(p => ({ g:'Project', l:currentLang==='zh'?p.titleZh:p.titleEn, a:()=>openCaseStudy(p.id) })),
+        ...DATA.additional.map(p => ({ g:'Project', l:currentLang==='zh'?p.titleZh:p.titleEn, a:()=>location.hash='#projects' })),
+        ...DATA.experiences.slice(0,3).map(e => ({ g:'Company', l:currentLang==='zh'?e.companyZh:e.companyEn, a:()=>location.hash='#experience' })),
+        { g:'Action', l:currentLang==='zh'?'下载 PDF 简历':'Download PDF Resume', a:()=>{ const a=document.createElement('a'); a.href=SITE_CONFIG.resumePdf; a.download=''; a.click(); } },
+        { g:'Action', l:'GitHub (ericqin-ai)', a:()=>window.open(SITE_CONFIG.githubUrl,'_blank','noopener,noreferrer') }
+      ];
+      DATA.techGroups.forEach(g => g.items.forEach(t => items.push({ g:'Tech', l:t, a:()=>{activeSkillCat='all';selectedTech=t;renderTechStack();document.querySelector('.tech-badge.selected').scrollIntoView({block:'center'});} })));
+      return items;
+    }
+    let commands, commandResults;
+    cList.addEventListener('click',event=>{
+      const button=event.target.closest('.cmd-item');
+      if(!button)return;
+      closeCmd();
+      commandResults[Number(button.dataset.idx)].a();
+    });
+    function moveCommand(step){
+      const buttons=cList.querySelectorAll('.cmd-item');
+      buttons[cmdSel].classList.remove('selected');
+      cmdSel=(cmdSel+step+buttons.length)%buttons.length;
+      buttons[cmdSel].classList.add('selected');
+      buttons[cmdSel].scrollIntoView({block:'nearest'});
+    }
+    function renderCmd(q='') {
+      q=q.trim(); const items = commands.filter(i => i.l.toLowerCase().includes(q.toLowerCase()) || i.g.toLowerCase().includes(q.toLowerCase()));
+      commandResults=items;
+      if (!items.length) { cmdSel=0; cList.innerHTML=`<div class="muted" style="padding:18px;text-align:center;font-size:13px;">${currentLang==='zh'?'未找到匹配项':'No results found'}</div>`; return; }
+      cmdSel = Math.max(0, Math.min(cmdSel, items.length-1));
+      cList.innerHTML = items.map((i,idx) => `<button type="button" class="cmd-item ${idx===cmdSel?'selected':''}" data-idx="${idx}"><span>${i.l}</span><span class="mono muted" style="font-size:10.5px;">${i.g}</span></button>`).join('');
+      const s = cList.querySelector('.cmd-item.selected'); if (s) s.scrollIntoView({ block:'nearest' });
+    }
+    function openCmd() {
+      if(cModal.classList.contains('open')) return closeCmd();
+      closeProjectModal(); commands=buildCmd();
+      lastFocusedEl=document.activeElement; cmdSel=0; cInput.value=''; renderCmd(); cModal.classList.add('open'); syncScrollLock(); cInput.focus();
+    }
+    function closeCmd() { if (!cModal.classList.contains('open')) return; cModal.classList.remove('open'); syncScrollLock(); if (lastFocusedEl) lastFocusedEl.focus(); }
+    document.getElementById('cmd-trigger').addEventListener('click', openCmd);
+    cModal.addEventListener('click', e => { if (e.target===cModal) closeCmd(); });
+    cInput.addEventListener('input', () => { cmdSel=0; renderCmd(cInput.value); });
+    cInput.addEventListener('keydown', e => {
+      const b = cList.querySelectorAll('.cmd-item'); if (!b.length) return;
+      if (e.key==='ArrowDown') { e.preventDefault(); moveCommand(1); }
+      else if (e.key==='ArrowUp') { e.preventDefault(); moveCommand(-1); }
+      else if (e.key==='Enter' && b[cmdSel]) { e.preventDefault(); b[cmdSel].click(); }
+    });
+    document.addEventListener('keydown', e => {
+      if ((e.metaKey||e.ctrlKey) && e.key.toLowerCase()==='k') { e.preventDefault(); openCmd(); }
+      else if (e.key==='Escape') { if (cModal.classList.contains('open')) closeCmd(); else if (pModal.classList.contains('open')) closeProjectModal(); else if(mDrw.classList.contains('open')){closeMenu();mBtn.focus();} }
+    });
+
+    const spyLinks = document.querySelectorAll('[data-spy]');
+    const sections=[...document.querySelectorAll('section[id]')];
+    let pending=false, lastSection;
+    function trackSection(){
+      pending=false;
+      const bottom=scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+      const id=bottom?'contact':sections.filter(s=>s.getBoundingClientRect().top<=Math.max(110,innerHeight*.25)).at(-1)?.id;
+      if(id===lastSection)return;
+      lastSection=id;
+      spyLinks.forEach(a=>a.classList.toggle('active',a.dataset.spy===id));
+    }
+    function scheduleSpy(){if(!pending){pending=true;requestAnimationFrame(trackSection);}}
+    addEventListener('scroll',scheduleSpy,{passive:true});
+    new ResizeObserver(scheduleSpy).observe(document.body);
+    const pauseObs = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('paused-anim', !en.isIntersecting)));
+    document.querySelectorAll('#hero, #strengths, #rag-arch-panel').forEach(el => pauseObs.observe(el));
+
+    applyLanguage();
+  </script>
+</body>
+</html>
+
+
+
